@@ -1,0 +1,13 @@
+[
+  {"id": "R1", "name": "Medicine is urgent", "if": ["type=medicine", "!priority"], "then": {"priority": "URGENT"}, "salience": 100},
+  {"id": "R2", "name": "Food is perishable", "if": ["type=food"], "then": {"perishable": true}, "salience": 30},
+  {"id": "R3", "name": "Long distance", "if": ["distance>8"], "then": {"far": true}, "salience": 30},
+  {"id": "R4", "name": "Perishable and far is high", "if": ["perishable", "far", "!priority"], "then": {"priority": "HIGH"}, "salience": 60},
+  {"id": "R5", "name": "Express and VIP is high", "if": ["express", "vip", "!priority"], "then": {"priority": "HIGH"}, "salience": 60},
+  {"id": "R6", "name": "Express is high", "if": ["express", "!priority"], "then": {"priority": "HIGH"}, "salience": 40},
+  {"id": "R7", "name": "Perishable is normal", "if": ["perishable", "!priority"], "then": {"priority": "NORMAL"}, "salience": 25},
+  {"id": "R8", "name": "Document is normal", "if": ["type=document", "!priority"], "then": {"priority": "NORMAL"}, "salience": 20},
+  {"id": "R9", "name": "Plain parcel is low", "if": ["type=parcel", "!express", "!priority"], "then": {"priority": "LOW"}, "salience": 15},
+  {"id": "R10", "name": "Fragile needs care", "if": ["fragile"], "then": {"handleWithCare": true}, "salience": 10},
+  {"id": "R11", "name": "Default is normal", "if": ["!priority"], "then": {"priority": "NORMAL"}, "salience": 0}
+]

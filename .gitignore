@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.streamlit/secrets.toml
+results/run_*.json
+results/*.png
+models/*.joblib
+data/agent_history.db
+*.egg-info/
+.DS_Store
+Thumbs.db

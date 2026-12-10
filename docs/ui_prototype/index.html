@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhaka Smart Delivery Agent</title>
+<style>:root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--pri:#4f46e5;--pri2:#eef2ff;--ok:#059669;--bad:#dc2626;--warn:#d97706;--side:#0f172a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:12px 20px;background:linear-gradient(90deg,#312e81,#4f46e5 60%,#0ea5e9);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header .logo{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800}
+header h1{font-size:18px;margin:0;font-weight:700}header .sub{font-size:12px;opacity:.85}
+.layout{display:flex;min-height:calc(100vh - 58px);background:linear-gradient(to right,var(--side) 230px,transparent 230px)}
+nav{width:230px;flex:0 0 230px;background:var(--side);color:#cbd5e1;padding:14px 10px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+nav .grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:14px 10px 6px}
+nav button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:0;color:inherit;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13.5px}
+nav button .ic{width:22px;height:22px;border-radius:6px;background:#1e293b;display:grid;place-items:center;font-size:11px;font-weight:700;color:#a5b4fc;flex:0 0 22px}
+nav button:hover{background:#1e293b;color:#fff}nav button.active{background:var(--pri);color:#fff}nav button.active .ic{background:rgba(255,255,255,.2);color:#fff}
+main{flex:1;min-width:0;padding:22px 26px 60px}
+section.tab{display:none}section.tab.active{display:block}
+h2{margin:0 0 4px;font-size:22px}.lead{color:var(--muted);margin:0 0 16px;max-width:900px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h3{margin:0 0 10px;font-size:15px}.card h4{margin:12px 0 6px;font-size:13.5px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(320px,520px) minmax(0,1fr);gap:16px;align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row+.row{margin-top:10px}
+label{font-size:12.5px;color:#334155}label.inline{display:inline-flex;gap:6px;align-items:center}
+select,input[type=number],input[type=text],textarea{font:inherit;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink)}
+input[type=number]{width:80px}textarea{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+input[type=range]{width:220px;accent-color:var(--pri)}
+button.btn{font:inherit;border:1px solid var(--pri);background:var(--pri);color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+button.btn:hover{filter:brightness(1.08)}button.btn.ghost{background:#fff;color:var(--pri)}button.btn.sm{padding:4px 10px;font-size:12.5px}button.btn.red{background:#fff;color:var(--bad);border-color:#fca5a5}
+button.btn:disabled{opacity:.45;cursor:not-allowed}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f8fafc;font-weight:600;color:#334155;font-size:12px}
+td input[type=text]{width:90px}td select{max-width:140px}
+.tbl-wrap{overflow:auto;max-height:420px}
+.mono,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.3px}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto;max-height:420px;margin:0;white-space:pre}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.b-URGENT{background:#fee2e2;color:#b91c1c}.b-HIGH{background:#ffedd5;color:#c2410c}.b-NORMAL{background:#e0f2fe;color:#0369a1}.b-LOW{background:#f1f5f9;color:#475569}
+.b-ok{background:#d1fae5;color:#047857}.b-bad{background:#fee2e2;color:#b91c1c}.b-car{background:#ede9fe;color:#6d28d9}.b-bike{background:#dcfce7;color:#15803d}
+.kpi{background:var(--pri2);border-radius:10px;padding:12px}.kpi .v{font-size:22px;font-weight:800;color:#312e81}.kpi .k{font-size:12px;color:var(--muted)}
+.explain{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.muted{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}.small{font-size:12px}
+svg.map{width:100%;height:auto;max-height:640px;background:#f8fafc;border-radius:10px;border:1px solid var(--line)}
+svg .edge{stroke:#cbd5e1;stroke-width:2.5}svg .edge.hl{stroke:#4f46e5;stroke-width:6;stroke-linecap:round}svg .edge.tour{stroke:#f59e0b;stroke-width:6;stroke-linecap:round}
+svg .kml{font-size:9.5px;fill:#64748b;paint-order:stroke;stroke:#f8fafc;stroke-width:3px}
+svg .node{fill:#fff;stroke:#475569;stroke-width:2}svg .node.explored{fill:#93c5fd;stroke:#1d4ed8}svg .node.frontier{fill:#fdba74;stroke:#c2410c}svg .node.current{fill:#ef4444;stroke:#7f1d1d}
+svg .node.onpath{fill:#4f46e5;stroke:#312e81}svg .node.stop{fill:#fde047;stroke:#a16207}svg .node.depot{fill:#0f172a;stroke:#0f172a}
+svg .lbl{font-size:11.5px;fill:#0f172a;font-weight:600;paint-order:stroke;stroke:#f8fafc;stroke-width:3.5px}
+svg .ring-s{fill:none;stroke:#059669;stroke-width:3}svg .ring-d{fill:none;stroke:#9333ea;stroke-width:3}
+svg .stopnum{font-size:10px;font-weight:800;fill:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-2px;border:2px solid #475569}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:4px 9px;border-radius:999px;background:#f1f5f9;border:1px solid var(--line);font-size:12px;cursor:pointer;user-select:none}.chip.on{background:#fef9c3;border-color:#eab308;font-weight:600}
+.pipeline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.pipe{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px;position:relative}.pipe b{display:block;font-size:12.5px}.pipe.done{border-color:#10b981;background:#ecfdf5}
+.peas{border-left:5px solid var(--pri)}.peas ul{margin:6px 0 0;padding-left:18px}
+.board{display:grid;grid-template-columns:repeat(7,52px);grid-template-rows:repeat(7,52px);gap:4px;background:#e2e8f0;padding:6px;border-radius:12px;width:max-content}
+.cell{background:#fff;border-radius:8px;display:grid;place-items:center;font-weight:700;position:relative;font-size:13px}
+.cell.pkg::before{content:"";position:absolute;inset:12px;border-radius:5px;background:#fef3c7;border:2px solid #f59e0b}.cell.pkg span{position:relative;color:#92400e}
+.cell .me,.cell .ai{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;position:relative;z-index:1}.cell .me{background:#2563eb}.cell .ai{background:#dc2626}
+.cell.move{outline:2px dashed #2563eb;cursor:pointer}
+.bar{height:16px;border-radius:8px;background:#e2e8f0;overflow:hidden}.bar>div{height:100%;background:linear-gradient(90deg,#f59e0b,#dc2626)}
+details summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:12.5px}
+.cm{display:grid;grid-template-columns:auto 60px 60px;gap:2px;font-size:12px;text-align:center}.cm div{padding:6px;background:#f1f5f9;border-radius:4px}.cm .hd{background:none;font-weight:600;color:var(--muted)}.cm .g{background:#d1fae5}.cm .r{background:#fee2e2}
+@media(max-width:1100px){.split{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}.pipeline{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:820px){.layout{flex-direction:column}nav{position:static;width:auto;height:auto;flex:none;display:flex;overflow-x:auto;padding:6px}nav .grp{display:none}nav button{white-space:nowrap;width:auto}.pipeline{grid-template-columns:repeat(2,1fr)}.g2,.g3{grid-template-columns:1fr}main{padding:14px}}
+
+.gamegrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}.gamegrid .side{min-width:150px}
+@media(max-width:1100px){.gamegrid{grid-template-columns:1fr}}
+@media(max-width:820px){.layout{background:none}}
+</style></head>
+<body><header><div class="logo">DA</div><div><h1>Dhaka Smart Delivery Agent</h1><div class="sub">AI route planning and dispatch · interactive mockup (all algorithms run live in your browser, works offline)</div></div></header>
+<div class="layout"><nav id="nav"></nav><main id="main"></main></div>
+<script>/* ===== Dhaka Smart Delivery Agent — core AI algorithms (pure JS, no DOM) ===== */
+(function (root) {
+'use strict';
+// ---------- Seeded RNG ----------
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(rng) { let u = 0, v = 0; while (u === 0) u = rng(); v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const r1 = x => Math.round(x * 10) / 10;
+
+// ---------- Dhaka area graph (APPROXIMATE positions in km; x = east, y = south) ----------
+const AREAS = [
+  { id: 'Uttara', x: 9.0, y: 0.0 }, { id: 'Airport', x: 9.5, y: 4.0 }, { id: 'Bashundhara', x: 12.0, y: 8.0 },
+  { id: 'Mirpur 10', x: 3.0, y: 8.0 }, { id: 'Banani', x: 7.5, y: 10.0 }, { id: 'Gulshan 2', x: 9.5, y: 10.0 },
+  { id: 'Gulshan 1', x: 9.0, y: 12.0 }, { id: 'Badda', x: 11.0, y: 12.0 }, { id: 'Mohakhali', x: 7.0, y: 12.5 },
+  { id: 'Tejgaon', x: 7.5, y: 14.0 }, { id: 'Rampura', x: 11.5, y: 14.5 }, { id: 'Farmgate', x: 5.5, y: 14.5 },
+  { id: 'Mohammadpur', x: 2.5, y: 14.0 }, { id: 'Karwan Bazar', x: 6.0, y: 15.5 }, { id: 'Malibagh', x: 9.5, y: 16.0 },
+  { id: 'Dhanmondi', x: 4.0, y: 16.5 }, { id: 'Khilgaon', x: 11.0, y: 17.0 }, { id: 'Shahbag', x: 6.0, y: 17.5 },
+  { id: 'Motijheel', x: 8.5, y: 19.0 }, { id: 'Old Dhaka', x: 6.5, y: 21.5 }
+];
+// [a, b, road-winding factor]; road km = ceil(straight * factor, 0.1) so road km >= straight-line km
+const EDGE_DEF = [
+  ['Uttara', 'Airport', 1.25], ['Airport', 'Bashundhara', 1.3], ['Airport', 'Banani', 1.2], ['Airport', 'Mirpur 10', 1.35],
+  ['Mirpur 10', 'Banani', 1.3], ['Mirpur 10', 'Mohammadpur', 1.25], ['Mirpur 10', 'Farmgate', 1.3],
+  ['Bashundhara', 'Gulshan 2', 1.3], ['Bashundhara', 'Badda', 1.25], ['Gulshan 2', 'Gulshan 1', 1.2], ['Gulshan 2', 'Banani', 1.3],
+  ['Gulshan 1', 'Badda', 1.3], ['Gulshan 1', 'Mohakhali', 1.25], ['Banani', 'Mohakhali', 1.2], ['Mohakhali', 'Tejgaon', 1.3],
+  ['Tejgaon', 'Farmgate', 1.25], ['Tejgaon', 'Karwan Bazar', 1.3], ['Tejgaon', 'Malibagh', 1.35], ['Badda', 'Rampura', 1.2],
+  ['Rampura', 'Malibagh', 1.25], ['Rampura', 'Khilgaon', 1.3], ['Farmgate', 'Karwan Bazar', 1.3], ['Farmgate', 'Mohammadpur', 1.3],
+  ['Mohammadpur', 'Dhanmondi', 1.25], ['Dhanmondi', 'Karwan Bazar', 1.3], ['Dhanmondi', 'Shahbag', 1.3], ['Karwan Bazar', 'Shahbag', 1.25],
+  ['Shahbag', 'Motijheel', 1.3], ['Shahbag', 'Old Dhaka', 1.35], ['Malibagh', 'Khilgaon', 1.25], ['Malibagh', 'Motijheel', 1.3],
+  ['Khilgaon', 'Motijheel', 1.3], ['Motijheel', 'Old Dhaka', 1.3], ['Dhanmondi', 'Old Dhaka', 1.35]
+];
+function euclid(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function buildGraph() {
+  const pos = {}; AREAS.forEach(a => pos[a.id] = a);
+  const adj = {}; AREAS.forEach(a => adj[a.id] = []);
+  const edges = EDGE_DEF.map(([a, b, f]) => {
+    const km = Math.ceil(euclid(pos[a], pos[b]) * f * 10) / 10;
+    adj[a].push({ to: b, km }); adj[b].push({ to: a, km });
+    return { a, b, km };
+  });
+  Object.values(adj).forEach(l => l.sort((p, q) => p.to.localeCompare(q.to)));
+  return { nodes: AREAS.map(a => a.id), pos, adj, edges };
+}
+const G = buildGraph();
+function h(n, goal, g = G) { return euclid(g.pos[n], g.pos[goal]); } // straight-line km (admissible + consistent)
+function edgeKm(a, b, g = G) { const e = g.adj[a].find(e => e.to === b); return e ? e.km : Infinity; }
+function pathCost(p, g = G) { let c = 0; for (let i = 0; i + 1 < p.length; i++) c += edgeKm(p[i], p[i + 1], g); return r1(c); }
+
+// ---------- Dijkstra (reference) ----------
+function dijkstra(src, g = G) {
+  const dist = {}, prev = {}, done = new Set(); g.nodes.forEach(n => dist[n] = Infinity); dist[src] = 0;
+  while (done.size < g.nodes.length) {
+    let u = null; for (const n of g.nodes) if (!done.has(n) && (u === null || dist[n] < dist[u])) u = n;
+    if (dist[u] === Infinity) break; done.add(u);
+    for (const { to, km } of g.adj[u]) if (dist[u] + km < dist[to] - 1e-9) { dist[to] = dist[u] + km; prev[to] = u; }
+  }
+  return { dist, prev };
+}
+function spPath(src, dst, g = G) { const { dist, prev } = dijkstra(src, g); const p = [dst]; while (p[0] !== src) { if (!prev[p[0]]) return null; p.unshift(prev[p[0]]); } return { path: p, cost: r1(dist[dst]) }; }
+
+// ---------- Search algorithms (graph search with step trace) ----------
+function reconstruct(parent, n) { const p = [n]; while (parent[n] !== undefined && parent[n] !== null) { n = parent[n]; p.unshift(n); } return p; }
+function search(algo, s, t, g = G) {
+  if (algo === 'ids') return ids(s, t, g);
+  const t0 = (typeof performance !== 'undefined' ? performance : Date).now();
+  let frontier = [{ n: s, g: 0, f: algo === 'greedy' || algo === 'astar' ? h(s, t, g) : 0, ord: 0 }];
+  const parent = { [s]: null }, best = { [s]: 0 }, explored = new Set(), trace = []; let ord = 1, expanded = 0, generated = 1;
+  const pq = algo === 'ucs' || algo === 'greedy' || algo === 'astar';
+  while (frontier.length) {
+    let idx = 0;
+    if (pq) { for (let i = 1; i < frontier.length; i++) { const a = frontier[i], b = frontier[idx]; if (a.f < b.f - 1e-9 || (Math.abs(a.f - b.f) < 1e-9 && a.ord < b.ord)) idx = i; } }
+    else if (algo === 'dfs') idx = frontier.length - 1;
+    const cur = frontier.splice(idx, 1)[0];
+    if (explored.has(cur.n)) continue; // stale entry
+    if (pq && cur.g > best[cur.n] + 1e-9) continue;
+    parent[cur.n] = cur.p === undefined ? parent[cur.n] : cur.p;
+    trace.push({ node: cur.n, g: r1(cur.g), f: r1(cur.f), frontier: frontier.map(x => ({ n: x.n, g: r1(x.g), f: r1(x.f) })), explored: [...explored] });
+    if (cur.n === t) { const path = reconstruct(parent, t); return { algo, path, cost: pathCost(path, g), expanded: expanded + 1, generated, trace, found: true, ms: (Date.now ? 0 : 0) }; }
+    explored.add(cur.n); expanded++;
+    const nbrs = algo === 'dfs' ? [...g.adj[cur.n]].reverse() : g.adj[cur.n]; // DFS pops alphabetically-first neighbour first
+    for (const { to, km } of nbrs) {
+      if (explored.has(to)) continue;
+      const ng = cur.g + km;
+      if (pq) {
+        if (best[to] !== undefined && best[to] <= ng + 1e-9) continue;
+        best[to] = ng;
+        const f = algo === 'ucs' ? ng : algo === 'greedy' ? h(to, t, g) : ng + h(to, t, g);
+        frontier.push({ n: to, g: ng, f, ord: ord++, p: cur.n }); generated++;
+      } else {
+        if (algo === 'dfs') { frontier = frontier.filter(x => x.n !== to); frontier.push({ n: to, g: ng, f: 0, ord: ord++, p: cur.n }); generated++; }
+        else if (!frontier.some(x => x.n === to)) { frontier.push({ n: to, g: ng, f: 0, ord: ord++, p: cur.n }); generated++; }
+      }
+    }
+  }
+  return { algo, path: null, cost: Infinity, expanded, generated, trace, found: false };
+}
+function ids(s, t, g = G) {
+  const trace = []; let expanded = 0, generated = 1;
+  for (let limit = 0; limit < g.nodes.length; limit++) {
+    let cutoff = false;
+    const dls = (path, depth) => {
+      const n = path[path.length - 1];
+      trace.push({ node: n, g: pathCost(path, g), f: 0, limit, depth, frontier: [], explored: path.slice(0, -1) });
+      if (n === t) return path.slice();
+      if (depth === limit) { cutoff = true; return null; }
+      expanded++;
+      for (const { to } of g.adj[n]) { if (path.includes(to)) continue; generated++; path.push(to); const r = dls(path, depth + 1); path.pop(); if (r) return r; }
+      return null;
+    };
+    const r = dls([s], 0);
+    if (r) return { algo: 'ids', path: r, cost: pathCost(r, g), expanded: expanded + 1, generated, trace, found: true, depthLimit: limit };
+    if (!cutoff) break;
+  }
+  return { algo: 'ids', path: null, cost: Infinity, expanded, generated, trace, found: false };
+}
+
+// ---------- TSP ----------
+function distMatrix(points, g = G) {
+  const M = points.map(a => { const { dist } = dijkstra(a, g); return points.map(b => r1(dist[b])); });
+  return M;
+}
+function tourCost(order, M) { let c = M[0][order[0]]; for (let i = 0; i + 1 < order.length; i++) c += M[order[i]][order[i + 1]]; c += M[order[order.length - 1]][0]; return r1(c); }
+// order = permutation of indices 1..k (0 = depot), tour is closed (returns to depot)
+function tspNN(M) { const k = M.length - 1, left = new Set(); for (let i = 1; i <= k; i++) left.add(i); let cur = 0; const order = []; while (left.size) { let b = null; for (const j of left) if (b === null || M[cur][j] < M[cur][b]) b = j; order.push(b); left.delete(b); cur = b; } return { order, cost: tourCost(order, M) }; }
+function tspBrute(M) {
+  const k = M.length - 1; if (k > 9) throw new Error('too many stops for brute force');
+  const a = []; for (let i = 1; i <= k; i++) a.push(i);
+  let best = a.slice(), bc = tourCost(a, M), count = 0;
+  const permute = (i) => { if (i === a.length) { count++; const c = tourCost(a, M); if (c < bc - 1e-9) { bc = c; best = a.slice(); } return; } for (let j = i; j < a.length; j++) { [a[i], a[j]] = [a[j], a[i]]; permute(i + 1); [a[i], a[j]] = [a[j], a[i]]; } };
+  permute(0); return { order: best, cost: bc, evaluated: count };
+}
+function orderCrossover(p1, p2, rng) {
+  const n = p1.length; let i = Math.floor(rng() * n), j = Math.floor(rng() * n); if (i > j) [i, j] = [j, i];
+  const child = new Array(n).fill(null); const used = new Set();
+  for (let x = i; x <= j; x++) { child[x] = p1[x]; used.add(p1[x]); }
+  let pos = (j + 1) % n;
+  for (let x = 0; x < n; x++) { const gene = p2[(j + 1 + x) % n]; if (!used.has(gene)) { child[pos] = gene; used.add(gene); pos = (pos + 1) % n; } }
+  return child;
+}
+function swapMutation(c, rate, rng) { c = c.slice(); for (let i = 0; i < c.length; i++) if (rng() < rate) { const j = Math.floor(rng() * c.length);[c[i], c[j]] = [c[j], c[i]]; } return c; }
+function tspGA(M, opt = {}) {
+  const { pop = 60, gens = 150, mut = 0.05, tour = 3, elite = 2, seed = 42 } = opt; const rng = mulberry32(seed);
+  const k = M.length - 1; const base = []; for (let i = 1; i <= k; i++) base.push(i);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let P = Array.from({ length: pop }, () => shuffle(base)); const hist = [];
+  const evalP = P => P.map(c => ({ c, cost: tourCost(c, M) })).sort((a, b) => a.cost - b.cost);
+  let E = evalP(P), best = E[0];
+  const pick = () => { let b = null; for (let i = 0; i < tour; i++) { const x = E[Math.floor(rng() * E.length)]; if (!b || x.cost < b.cost) b = x; } return b.c; };
+  hist.push({ gen: 0, best: E[0].cost, avg: r1(E.reduce((s, x) => s + x.cost, 0) / E.length), order: E[0].c.slice() });
+  for (let g = 1; g <= gens; g++) {
+    const next = E.slice(0, Math.min(elite, E.length)).map(x => x.c);
+    while (next.length < pop) { const child = k > 1 ? swapMutation(orderCrossover(pick(), pick(), rng), mut, rng) : base.slice(); next.push(child); }
+    E = evalP(next); if (E[0].cost < best.cost) best = E[0];
+    hist.push({ gen: g, best: best.cost, avg: r1(E.reduce((s, x) => s + x.cost, 0) / E.length), order: best.c.slice() });
+  }
+  return { order: best.c, cost: best.cost, history: hist };
+}
+function expandTour(points, order, g = G) { // full road path depot -> ... -> depot
+  const seq = [0, ...order, 0]; let full = [points[0]];
+  for (let i = 0; i + 1 < seq.length; i++) { const sp = spPath(points[seq[i]], points[seq[i + 1]], g); full = full.concat(sp.path.slice(1)); }
+  return full;
+}
+
+// ---------- CSP: riders x time slots ----------
+// orders: [{id, window:[s0,s1], zone}], riders: [{id, capacity, zones:[...]}], slots: [labels]
+function solveCSP({ orders, riders, slots, useMRV = true, useFC = true, useZones = true }) {
+  const stats = { backtracks: 0, assignments: 0, fcPrunes: 0 }; const log = [];
+  const cap = {}; riders.forEach(r => cap[r.id] = r.capacity);
+  const domains = {};
+  for (const o of orders) {
+    domains[o.id] = [];
+    for (const r of riders) { if (o.vehicle === 'car' && r.vehicle && r.vehicle !== 'car') continue; if (useZones && o.zone && r.zones && r.zones.length && !r.zones.includes(o.zone)) continue; for (let s = o.window[0]; s <= o.window[1]; s++) domains[o.id].push(r.id + '|' + s); }
+  }
+  const initialDomains = JSON.parse(JSON.stringify(domains));
+  const emptyAtStart = orders.filter(o => domains[o.id].length === 0).map(o => o.id);
+  const assign = {};
+  const used = v => Object.values(assign).filter(x => x === v).length;
+  const consistent = v => used(v) < cap[v.split('|')[0]];
+  function bt(dom) {
+    const un = orders.filter(o => !(o.id in assign));
+    if (!un.length) return true;
+    let v = un[0];
+    if (useMRV) for (const o of un) if (dom[o.id].length < dom[v.id].length) v = o;
+    for (const val of dom[v.id]) {
+      if (!consistent(val)) { continue; }
+      assign[v.id] = val; stats.assignments++;
+      if (log.length < 400) log.push(`assign ${v.id} = ${fmtVal(val, slots)}` + (useMRV ? `  (MRV: ${dom[v.id].length} values left)` : ''));
+      let nd = dom, ok = true;
+      if (useFC) {
+        nd = {}; for (const k in dom) nd[k] = dom[k];
+        if (used(val) >= cap[val.split('|')[0]]) {
+          for (const o of orders) { if (o.id in assign) continue; if (nd[o.id].includes(val)) { nd[o.id] = nd[o.id].filter(x => x !== val); stats.fcPrunes++; if (!nd[o.id].length) { ok = false; if (log.length < 400) log.push(`  forward check: ${o.id} has no values left -> undo`); break; } } }
+        }
+      }
+      if (ok && bt(nd)) return true;
+      delete assign[v.id]; stats.backtracks++;
+      if (log.length < 400) log.push(`  backtrack from ${v.id} = ${fmtVal(val, slots)}`);
+    }
+    return false;
+  }
+  const t0 = Date.now(); const ok = emptyAtStart.length ? false : bt(domains);
+  if (emptyAtStart.length) log.push('No values in domain for: ' + emptyAtStart.join(', ') + ' (window/zone impossible)');
+  return { ok, assignment: ok ? { ...assign } : null, stats, log, initialDomains, emptyAtStart, ms: Date.now() - t0 };
+}
+function fmtVal(v, slots) { const [r, s] = v.split('|'); return `${r} @ ${slots ? slots[+s] : s}`; }
+function checkCSP(sol, { orders, riders, useZones = true }) {
+  const errs = []; const cnt = {};
+  for (const o of orders) { const v = sol[o.id]; if (!v) { errs.push(o.id + ' unassigned'); continue; } const [r, s] = v.split('|'); const rd = riders.find(x => x.id === r);
+    if (+s < o.window[0] || +s > o.window[1]) errs.push(o.id + ' outside window');
+    if (o.vehicle === 'car' && rd.vehicle && rd.vehicle !== 'car') errs.push(o.id + ' needs car');
+    if (useZones && o.zone && rd.zones && rd.zones.length && !rd.zones.includes(o.zone)) errs.push(o.id + ' wrong zone');
+    cnt[v] = (cnt[v] || 0) + 1; if (cnt[v] > rd.capacity) errs.push(v + ' over capacity'); }
+  return errs;
+}
+
+// ---------- First-order logic (Prolog-like backward chaining) ----------
+function parseTerm(s) {
+  s = s.trim(); let neg = false;
+  if (/^(not\s+|\\\+\s*)/.test(s)) { neg = true; s = s.replace(/^(not\s+|\\\+\s*)/, '').trim(); }
+  const m = s.match(/^([a-z][A-Za-z0-9_]*)\s*(?:\((.*)\))?$/); if (!m) throw new Error('Cannot parse: ' + s);
+  const args = m[2] ? m[2].split(',').map(x => x.trim()).filter(Boolean) : [];
+  return { neg, term: { pred: m[1], args } };
+}
+function splitTop(body) { const out = []; let d = 0, cur = ''; for (const ch of body) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && d === 0) { out.push(cur); cur = ''; } else cur += ch; } if (cur.trim()) out.push(cur); return out; }
+function parseKB(text) {
+  const clauses = []; const errors = [];
+  text.split('\n').map(l => l.replace(/%.*$/, '')).join('\n').split(/\.(?=\s|$)/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).forEach((line, i) => {
+    try { line = line.replace(/\.$/, ''); const [hd, bd] = line.split(':-'); const head = parseTerm(hd).term; const body = bd ? splitTop(bd).map(parseTerm) : []; clauses.push({ head, body, src: line + '.' }); }
+    catch (e) { errors.push('clause ' + (i + 1) + ': ' + e.message); }
+  });
+  return { clauses, errors };
+}
+const isVar = a => /^[A-Z_]/.test(a);
+function walk(a, s) { while (isVar(a) && s[a] !== undefined) a = s[a]; return a; }
+function unify(t1, t2, s) { if (t1.pred !== t2.pred || t1.args.length !== t2.args.length) return null; const s2 = Object.assign({}, s); for (let i = 0; i < t1.args.length; i++) { const a = walk(t1.args[i], s2), b = walk(t2.args[i], s2); if (a === b) continue; if (isVar(a)) s2[a] = b; else if (isVar(b)) s2[b] = a; else return null; } return s2; }
+const showT = (t, s) => t.pred + (t.args.length ? '(' + t.args.map(a => s ? walk(a, s) : a).join(', ') + ')' : '');
+function prove(kb, queryStr, maxSol = 50) {
+  const q = splitTop(queryStr.replace(/\.$/, '')).map(parseTerm); const trace = []; const sols = []; let counter = 0; const qvars = [...new Set(q.flatMap(g => g.term.args.filter(isVar)))];
+  const rename = c => { counter++; const m = {}; const rn = t => ({ pred: t.pred, args: t.args.map(a => isVar(a) ? (m[a] = m[a] || a + '_' + counter) : a) }); return { head: rn(c.head), body: c.body.map(b => ({ neg: b.neg, term: rn(b.term) })), src: c.src }; };
+  function solve(goals, s, depth, emit) {
+    if (depth > 40 || trace.length > 3000) return false;
+    if (!goals.length) return emit(s);
+    const [g, ...rest] = goals; const pad = '  '.repeat(depth);
+    if (g.neg) {
+      trace.push(pad + 'Goal: not ' + showT(g.term, s) + '  (negation as failure)');
+      let found = false; solve([{ neg: false, term: g.term }], s, depth + 1, () => { found = true; return true; });
+      if (found) { trace.push(pad + '  ✗ ' + showT(g.term, s) + ' is provable, so "not" fails'); return false; }
+      trace.push(pad + '  ✓ ' + showT(g.term, s) + ' cannot be proved, so "not" succeeds'); return solve(rest, s, depth, emit);
+    }
+    trace.push(pad + 'Goal: ' + showT(g.term, s)); let any = false;
+    for (const c of kb) {
+      const r = rename(c); const s2 = unify(g.term, r.head, s); if (!s2) continue; any = true;
+      trace.push(pad + (c.body.length ? '  try rule: ' + c.src : '  ✓ matches fact: ' + c.src));
+      if (solve([...r.body, ...rest], s2, depth + 1, emit)) return true;
+    }
+    if (!any) trace.push(pad + '  ✗ no fact or rule matches');
+    return false;
+  }
+  solve(q, {}, 0, s => { const b = {}; qvars.forEach(v => b[v] = walk(v, s)); const key = JSON.stringify(b); if (!sols.some(x => JSON.stringify(x) === key)) sols.push(b); trace.push('  ⇒ solution: ' + (qvars.length ? qvars.map(v => v + ' = ' + b[v]).join(', ') : 'true')); return sols.length >= maxSol; });
+  return { solutions: sols, trace, vars: qvars, yes: sols.length > 0 };
+}
+
+// ---------- Rule-based expert system (forward chaining) ----------
+const PRIORITY_RANK = { URGENT: 4, HIGH: 3, NORMAL: 2, LOW: 1 };
+const DEFAULT_RULES = [
+  { id: 'R1', name: 'Medicine is urgent', if: ['type=medicine', '!priority'], then: { priority: 'URGENT' }, salience: 100 },
+  { id: 'R2', name: 'Food is perishable', if: ['type=food'], then: { perishable: true }, salience: 30 },
+  { id: 'R3', name: 'Long distance', if: ['distance>8'], then: { far: true }, salience: 30 },
+  { id: 'R4', name: 'Perishable & far → high', if: ['perishable', 'far', '!priority'], then: { priority: 'HIGH' }, salience: 60 },
+  { id: 'R5', name: 'Express & VIP → high', if: ['express', 'vip', '!priority'], then: { priority: 'HIGH' }, salience: 60 },
+  { id: 'R6', name: 'Express → high', if: ['express', '!priority'], then: { priority: 'HIGH' }, salience: 40 },
+  { id: 'R7', name: 'Perishable → normal', if: ['perishable', '!priority'], then: { priority: 'NORMAL' }, salience: 25 },
+  { id: 'R8', name: 'Document → normal', if: ['type=document', '!priority'], then: { priority: 'NORMAL' }, salience: 20 },
+  { id: 'R9', name: 'Plain parcel, not express → low', if: ['type=parcel', '!express', '!priority'], then: { priority: 'LOW' }, salience: 15 },
+  { id: 'R10', name: 'Fragile → handle with care', if: ['fragile'], then: { handleWithCare: true }, salience: 10 },
+  { id: 'R11', name: 'Default → normal', if: ['!priority'], then: { priority: 'NORMAL' }, salience: 0 }
+];
+function testCond(c, wm) {
+  let m;
+  if ((m = c.match(/^(\w+)\s*(>=|<=|>|<|=)\s*(.+)$/))) { const v = wm[m[1]], x = m[3]; if (v === undefined) return false; const nv = parseFloat(x);
+    switch (m[2]) { case '=': return String(v) === x; case '>': return +v > nv; case '<': return +v < nv; case '>=': return +v >= nv; case '<=': return +v <= nv; } }
+  if (c[0] === '!') return !wm[c.slice(1)];
+  return !!wm[c];
+}
+function forwardChain(initial, rules = DEFAULT_RULES, strategy = 'salience') {
+  const wm = Object.assign({}, initial); const fired = new Set(); const trace = []; let cycle = 0; const added = {};
+  while (cycle < 50) {
+    cycle++;
+    const conflict = rules.filter(r => !fired.has(r.id) && r.if.every(c => testCond(c, wm)) && Object.entries(r.then).some(([k, v]) => wm[k] !== v));
+    if (!conflict.length) break;
+    const spec = r => r.if.length;
+    const rec = r => Math.max(0, ...r.if.map(c => added[c.replace(/^!/, '').split(/[=<>]/)[0]] || 0));
+    const sorted = conflict.slice().sort((a, b) => strategy === 'salience' ? (b.salience - a.salience || spec(b) - spec(a)) :
+      strategy === 'specificity' ? (spec(b) - spec(a) || b.salience - a.salience) : strategy === 'recency' ? (rec(b) - rec(a) || b.salience - a.salience) : rules.indexOf(a) - rules.indexOf(b));
+    const r = sorted[0]; fired.add(r.id); Object.entries(r.then).forEach(([k, v]) => { wm[k] = v; added[k] = cycle; });
+    trace.push({ cycle, conflictSet: conflict.map(x => x.id), chosen: r.id, name: r.name, adds: r.then });
+  }
+  return { wm, trace, priority: wm.priority };
+}
+
+// ---------- Uncertainty: naive Bayes rule & certainty factors ----------
+function bayesLate(p, ev) {
+  const lik = (late) => { let l = 1; const parts = [];
+    if (ev.rain !== undefined) { const v = late ? (ev.rain ? p.rainL : 1 - p.rainL) : (ev.rain ? p.rainO : 1 - p.rainO); l *= v; parts.push(v); }
+    if (ev.rush !== undefined) { const v = late ? (ev.rush ? p.rushL : 1 - p.rushL) : (ev.rush ? p.rushO : 1 - p.rushO); l *= v; parts.push(v); }
+    return { l, parts }; };
+  const L = lik(true), O = lik(false); const numL = p.late * L.l, numO = (1 - p.late) * O.l; const evid = numL + numO;
+  return { numL, numO, evid, post: numL / evid, partsL: L.parts, partsO: O.parts };
+}
+function cfCombine(a, b) { if (a >= 0 && b >= 0) return a + b * (1 - a); if (a < 0 && b < 0) return a + b * (1 + a); return (a + b) / (1 - Math.min(Math.abs(a), Math.abs(b))); }
+
+// ---------- Fuzzy logic (Mamdani) ----------
+const tri = (x, a, b, c) => x <= a || x >= c ? (x === b ? 1 : 0) : x <= b ? (x - a) / (b - a) : (c - x) / (c - b);
+const trap = (x, a, b, c, d) => { if (x < a || x > d) return 0; if (x >= b && x <= c) return 1; if (x < b) return b === a ? 1 : (x - a) / (b - a); return d === c ? 1 : (d - x) / (d - c); };
+const FUZZY = {
+  traffic: { low: x => trap(x, 0, 0, 20, 40), medium: x => tri(x, 30, 50, 70), high: x => trap(x, 60, 80, 100, 100) },
+  time: { night: x => Math.max(trap(x, 0, 0, 5, 7), trap(x, 21, 23, 24, 24)), rush: x => Math.max(tri(x, 7, 9, 11), tri(x, 16, 18.5, 21)) },
+  delay: { short: x => trap(x, 0, 0, 5, 15), medium: x => tri(x, 10, 22, 35), long: x => trap(x, 30, 45, 60, 60) }
+};
+FUZZY.time.normal = x => Math.max(0, 1 - FUZZY.time.rush(x) - FUZZY.time.night(x));
+const FUZZY_RULES = [
+  ['low', 'night', 'short'], ['low', 'normal', 'short'], ['low', 'rush', 'medium'],
+  ['medium', 'night', 'short'], ['medium', 'normal', 'medium'], ['medium', 'rush', 'long'],
+  ['high', 'night', 'medium'], ['high', 'normal', 'long'], ['high', 'rush', 'long']
+];
+function fuzzyDelay(traffic, hour, step = 0.1) {
+  const mt = {}, mh = {}; for (const k in FUZZY.traffic) mt[k] = FUZZY.traffic[k](traffic); for (const k in FUZZY.time) mh[k] = FUZZY.time[k](hour);
+  const fired = FUZZY_RULES.map(([a, b, c]) => ({ traffic: a, time: b, out: c, strength: Math.min(mt[a], mh[b]) }));
+  const clip = { short: 0, medium: 0, long: 0 }; fired.forEach(f => clip[f.out] = Math.max(clip[f.out], f.strength));
+  const agg = []; let num = 0, den = 0;
+  for (let x = 0; x <= 60 + 1e-9; x += step) { const y = Math.max(...Object.keys(clip).map(k => Math.min(clip[k], FUZZY.delay[k](x)))); agg.push([r1(x * 10) / 10, y]); num += x * y; den += y; }
+  return { mt, mh, fired, clip, agg, delay: den ? num / den : 0 };
+}
+
+// ---------- Machine learning ----------
+const FEATURES = ['distance', 'traffic', 'weather', 'hour', 'rush', 'priority'];
+const isRush = hr => (hr >= 7 && hr <= 10) || (hr >= 16 && hr <= 20) ? 1 : 0;
+function genDataset(n = 300, seed = 2026) {
+  const rng = mulberry32(seed); const rows = [];
+  for (let i = 0; i < n; i++) {
+    const distance = r1(1 + rng() * 19), traffic = Math.round(rng() * 100), wr = rng(), weather = wr < 0.6 ? 0 : wr < 0.9 ? 1 : 2, hour = Math.floor(rng() * 24), priority = rng() < 0.3 ? 1 : 0, rush = isRush(hour);
+    const score = 0.15 * distance + 0.03 * traffic + 0.8 * weather + 1.2 * rush - 0.8 * priority + 0.6 * gauss(rng);
+    rows.push({ distance, traffic, weather, hour, rush, priority, late: score > 3.8 ? 1 : 0 });
+  }
+  return rows;
+}
+function trainTestSplit(rows, ratio = 0.8, seed = 7) { const rng = mulberry32(seed); const a = rows.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } const k = Math.round(a.length * ratio); return { train: a.slice(0, k), test: a.slice(k) }; }
+// Decision tree (CART, Gini)
+function gini(rows) { if (!rows.length) return 0; const p = rows.filter(r => r.late).length / rows.length; return 1 - p * p - (1 - p) * (1 - p); }
+function buildTree(rows, depth = 0, maxDepth = 4, minLeaf = 5) {
+  const pos = rows.filter(r => r.late).length; const node = { n: rows.length, pos, p: rows.length ? pos / rows.length : 0, gini: gini(rows) };
+  if (depth >= maxDepth || rows.length < 2 * minLeaf || pos === 0 || pos === rows.length) return Object.assign(node, { leaf: true });
+  let best = null;
+  for (const f of FEATURES) {
+    const vals = [...new Set(rows.map(r => r[f]))].sort((a, b) => a - b);
+    for (let i = 0; i + 1 < vals.length; i++) { const th = (vals[i] + vals[i + 1]) / 2; const L = rows.filter(r => r[f] <= th), R = rows.filter(r => r[f] > th); if (L.length < minLeaf || R.length < minLeaf) continue;
+      const g = (L.length * gini(L) + R.length * gini(R)) / rows.length; if (!best || g < best.g - 1e-12) best = { f, th, g, L, R }; }
+  }
+  if (!best || best.g >= node.gini - 1e-9) return Object.assign(node, { leaf: true });
+  return Object.assign(node, { f: best.f, th: r1(best.th * 10) / 10 === best.th ? best.th : best.th, left: buildTree(best.L, depth + 1, maxDepth, minLeaf), right: buildTree(best.R, depth + 1, maxDepth, minLeaf) });
+}
+function treeProb(t, x) { while (!t.leaf) t = x[t.f] <= t.th ? t.left : t.right; return t.p; }
+function treeText(t, pad = '', fmtF = f => f) { if (t.leaf) return pad + `→ ${t.p >= 0.5 ? 'LATE' : 'ON TIME'}  (${t.pos}/${t.n} late)\n`; return pad + `if ${fmtF(t.f)} ≤ ${+t.th.toFixed(2)}:\n` + treeText(t.left, pad + '│   ', fmtF) + pad + `else (${fmtF(t.f)} > ${+t.th.toFixed(2)}):\n` + treeText(t.right, pad + '    ', fmtF); }
+// Naive Bayes: Gaussian for numeric, categorical (Laplace) for discrete
+const NB_NUM = ['distance', 'traffic', 'hour'], NB_CAT = { weather: 3, rush: 2, priority: 2 };
+function trainNB(rows) {
+  const m = { prior: {}, num: {}, cat: {} };
+  for (const c of [0, 1]) { const rs = rows.filter(r => r.late === c); m.prior[c] = rs.length / rows.length; m.num[c] = {}; m.cat[c] = {};
+    for (const f of NB_NUM) { const mu = rs.reduce((s, r) => s + r[f], 0) / rs.length; const v = rs.reduce((s, r) => s + (r[f] - mu) ** 2, 0) / rs.length + 1e-6; m.num[c][f] = { mu, sd: Math.sqrt(v) }; }
+    for (const f in NB_CAT) { m.cat[c][f] = []; for (let k = 0; k < NB_CAT[f]; k++) m.cat[c][f][k] = (rs.filter(r => r[f] === k).length + 1) / (rs.length + NB_CAT[f]); } }
+  return m;
+}
+function nbProb(m, x) {
+  const lg = c => { let s = Math.log(m.prior[c]); for (const f of NB_NUM) { const { mu, sd } = m.num[c][f]; s += -0.5 * ((x[f] - mu) / sd) ** 2 - Math.log(sd * Math.sqrt(2 * Math.PI)); } for (const f in NB_CAT) s += Math.log(m.cat[c][f][x[f]]); return s; };
+  const a = lg(1), b = lg(0), mx = Math.max(a, b); return Math.exp(a - mx) / (Math.exp(a - mx) + Math.exp(b - mx));
+}
+// Neural network: 6 inputs -> H tanh -> 1 sigmoid, SGD backprop on cross-entropy
+const NORM = { distance: 20, traffic: 100, weather: 2, hour: 24, rush: 1, priority: 1 };
+const nnIn = x => FEATURES.map(f => x[f] / NORM[f]);
+function trainNN(rows, { hidden = 8, epochs = 300, lr = 0.1, seed = 11 } = {}) {
+  const rng = mulberry32(seed); const I = FEATURES.length; const W1 = Array.from({ length: hidden }, () => Array.from({ length: I }, () => (rng() - 0.5))); const b1 = new Array(hidden).fill(0); const W2 = Array.from({ length: hidden }, () => rng() - 0.5); let b2 = 0; const loss = [];
+  const order = rows.map((_, i) => i);
+  for (let ep = 0; ep < epochs; ep++) {
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1));[order[i], order[j]] = [order[j], order[i]]; }
+    let L = 0;
+    for (const idx of order) { const r = rows[idx], x = nnIn(r); const hdn = W1.map((w, k) => Math.tanh(w.reduce((s, wi, i) => s + wi * x[i], b1[k]))); const z = hdn.reduce((s, hv, k) => s + hv * W2[k], b2); const y = 1 / (1 + Math.exp(-z));
+      L += -(r.late * Math.log(y + 1e-9) + (1 - r.late) * Math.log(1 - y + 1e-9)); const d = y - r.late;
+      for (let k = 0; k < hidden; k++) { const dh = d * W2[k] * (1 - hdn[k] ** 2); W2[k] -= lr * d * hdn[k]; for (let i = 0; i < I; i++) W1[k][i] -= lr * dh * x[i]; b1[k] -= lr * dh; } b2 -= lr * d; }
+    loss.push(L / rows.length);
+  }
+  return { W1, b1, W2, b2, loss, hidden };
+}
+function nnProb(m, r) { const x = nnIn(r); const hdn = m.W1.map((w, k) => Math.tanh(w.reduce((s, wi, i) => s + wi * x[i], m.b1[k]))); const z = hdn.reduce((s, hv, k) => s + hv * m.W2[k], m.b2); return 1 / (1 + Math.exp(-z)); }
+function evaluate(probFn, rows) { const cm = { tp: 0, tn: 0, fp: 0, fn: 0 }; rows.forEach(r => { const p = probFn(r) >= 0.5 ? 1 : 0; if (p && r.late) cm.tp++; else if (!p && !r.late) cm.tn++; else if (p) cm.fp++; else cm.fn++; }); const acc = (cm.tp + cm.tn) / rows.length; const prec = cm.tp / Math.max(1, cm.tp + cm.fp), rec = cm.tp / Math.max(1, cm.tp + cm.fn); return { cm, acc, prec, rec, f1: prec + rec ? 2 * prec * rec / (prec + rec) : 0 }; }
+
+// ---------- Game: rival couriers (minimax + alpha-beta) ----------
+const GN = 7, DIRS = [[0, -1, 'Up'], [0, 1, 'Down'], [-1, 0, 'Left'], [1, 0, 'Right']];
+function newGame(seed = 5, nOrders = 9, maxPlies = 30) {
+  const rng = mulberry32(seed); const orders = {}; const forbid = new Set(['0,0', `${GN - 1},${GN - 1}`]);
+  while (Object.keys(orders).length < nOrders) { const x = Math.floor(rng() * GN), y = Math.floor(rng() * GN), k = x + ',' + y; if (forbid.has(k) || orders[k]) continue; orders[k] = 1 + Math.floor(rng() * 5); }
+  return { me: [0, 0], ai: [GN - 1, GN - 1], orders, score: { me: 0, ai: 0 }, ply: 0, maxPlies, turn: 'me' };
+}
+function gameOver(s) { return s.ply >= s.maxPlies || Object.keys(s.orders).length === 0; }
+function legalMoves(s, who) { const [x, y] = s[who], o = who === 'me' ? s.ai : s.me; return DIRS.filter(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < GN && ny < GN && !(nx === o[0] && ny === o[1]); }); }
+function applyMove(s, who, d) { const n = { me: s.me.slice(), ai: s.ai.slice(), orders: Object.assign({}, s.orders), score: Object.assign({}, s.score), ply: s.ply + 1, maxPlies: s.maxPlies, turn: who === 'me' ? 'ai' : 'me' }; n[who] = [s[who][0] + d[0], s[who][1] + d[1]]; const k = n[who].join(','); if (n.orders[k]) { n.score[who] += n.orders[k]; delete n.orders[k]; } return n; }
+function evalGame(s) { let v = s.score.ai - s.score.me; if (gameOver(s)) return v * 10; for (const k in s.orders) { const [x, y] = k.split(',').map(Number); const da = Math.abs(x - s.ai[0]) + Math.abs(y - s.ai[1]), dm = Math.abs(x - s.me[0]) + Math.abs(y - s.me[1]); v += s.orders[k] * (dm - da) / (dm + da + 1) * 0.5; } return v * 10; }
+function minimax(s, depth, alphaBeta = true) {
+  let nodes = 0;
+  const rec = (st, d, a, b) => { nodes++; if (d === 0 || gameOver(st)) return evalGame(st); const max = st.turn === 'ai'; const ms = legalMoves(st, st.turn); if (!ms.length) return evalGame(st);
+    let best = max ? -Infinity : Infinity;
+    for (const m of ms) { const v = rec(applyMove(st, st.turn, m), d - 1, a, b); if (max) { best = Math.max(best, v); a = Math.max(a, v); } else { best = Math.min(best, v); b = Math.min(b, v); } if (alphaBeta && a >= b) break; }
+    return best; };
+  nodes++; let bestM = null, bestV = -Infinity, a = -Infinity; const scores = [];
+  for (const m of legalMoves(s, 'ai')) { const v = rec(applyMove(s, 'ai', m), depth - 1, alphaBeta ? a : -Infinity, Infinity); scores.push({ move: m[2], v: Math.round(v * 10) / 10 }); if (v > bestV) { bestV = v; bestM = m; } if (alphaBeta) a = Math.max(a, v); }
+  return { move: bestM, value: bestV, nodes, scores };
+}
+
+const Core = { mulberry32, AREAS, EDGE_DEF, G, buildGraph, h, euclid, edgeKm, pathCost, dijkstra, spPath, search, ids, distMatrix, tourCost, tspNN, tspBrute, tspGA, orderCrossover, swapMutation, expandTour,
+  solveCSP, checkCSP, fmtVal, parseKB, prove, unify, DEFAULT_RULES, PRIORITY_RANK, forwardChain, testCond, bayesLate, cfCombine, tri, trap, FUZZY, FUZZY_RULES, fuzzyDelay,
+  FEATURES, isRush, genDataset, trainTestSplit, buildTree, treeProb, treeText, trainNB, nbProb, trainNN, nnProb, evaluate, GN, DIRS, newGame, gameOver, legalMoves, applyMove, evalGame, minimax, r1 };
+root.Core = Core; if (typeof module !== 'undefined' && module.exports) module.exports = Core;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== UI layer ===== */
+(function () {
+'use strict';
+const C = window.Core, G = C.G;
+const el = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fx = (v, d = 1) => (+v).toFixed(d);
+const areaOpts = sel => G.nodes.map(n => `<option ${n === sel ? 'selected' : ''}>${esc(n)}</option>`).join('');
+const ALGO = { bfs: 'BFS', dfs: 'DFS', ucs: 'UCS', ids: 'IDS', greedy: 'Greedy best-first', astar: 'A*' };
+const SLOTS = ['10:00–12:00', '12:00–14:00', '14:00–16:00', '16:00–18:00'];
+const zoneOf = a => { const y = G.pos[a].y; return y < 11 ? 'North' : y < 16 ? 'Central' : 'South'; };
+window.UI = { el, esc };
+
+// ---------------- Map rendering ----------------
+const LABEL_POS = { 'Gulshan 1': 'below', 'Badda': 'right', 'Farmgate': 'above-left', 'Khilgaon': 'below', 'Malibagh': 'above', 'Mohakhali': 'left', 'Mohammadpur': 'below', 'Banani': 'above-left' };
+const LOFF = { left: [-14, 4, 'end'], right: [14, 4, 'start'], above: [0, -13, 'middle'], below: [0, 22, 'middle'], 'above-left': [-6, -11, 'end'] };
+const P = n => { const a = G.pos[n]; return [a.x * 40 - 40, a.y * 28 + 24]; };
+function mapSVG(o = {}) {
+  const pathE = new Set(), tourE = new Set();
+  const addE = (arr, set) => { if (!arr) return; for (let i = 0; i + 1 < arr.length; i++) { set.add(arr[i] + '|' + arr[i + 1]); set.add(arr[i + 1] + '|' + arr[i]); } };
+  addE(o.path, pathE); addE(o.tour, tourE);
+  const exp = new Set(o.explored || []), fr = new Set(o.frontier || []), onp = new Set(o.path || []), stops = o.stops || [];
+  let s = `<svg class="map" viewBox="0 0 500 650" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<text x="10" y="640" font-size="10" fill="#94a3b8">Approximate layout • edge labels = road km (approx.)</text>`;
+  s += `<text x="470" y="30" font-size="11" fill="#94a3b8" text-anchor="middle">N ↑</text>`;
+  for (const e of G.edges) { const [x1, y1] = P(e.a), [x2, y2] = P(e.b); const k = e.a + '|' + e.b; const cls = pathE.has(k) ? 'edge hl' : tourE.has(k) ? 'edge tour' : 'edge'; s += `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }
+  for (const e of G.edges) { const [x1, y1] = P(e.a), [x2, y2] = P(e.b); s += `<text class="kml" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 2}" text-anchor="middle">${e.km}</text>`; }
+  for (const n of G.nodes) {
+    const [x, y] = P(n); let cls = 'node';
+    if (exp.has(n)) cls += ' explored'; if (fr.has(n)) cls += ' frontier'; if (onp.has(n) && o.showPathNodes) cls += ' onpath'; if (stops.includes(n)) cls += ' stop'; if (n === o.current) cls += ' current'; if (n === o.depot) cls += ' depot';
+    s += n === o.depot ? `<rect class="${cls}" x="${x - 8}" y="${y - 8}" width="16" height="16" rx="3"/>` : `<circle class="${cls}" cx="${x}" cy="${y}" r="7.5"/>`;
+    if (n === o.src) s += `<circle class="ring-s" cx="${x}" cy="${y}" r="12"/>`; if (n === o.dst) s += `<circle class="ring-d" cx="${x}" cy="${y}" r="12"/>`;
+    const lo = LOFF[LABEL_POS[n] || (G.pos[n].x > 10.4 ? 'left' : 'right')];
+    s += `<text class="lbl" x="${x + lo[0]}" y="${y + lo[1]}" text-anchor="${lo[2]}">${esc(n)}${o.hvals ? ` <tspan font-weight="400" fill="#7c3aed">h=${fx(o.hvals[n])}</tspan>` : ''}</text>`;
+    if (o.stopNums && o.stopNums[n] !== undefined) s += `<circle cx="${x + 9}" cy="${y - 10}" r="8" fill="#b45309"/><text class="stopnum" x="${x + 9}" y="${y - 6.5}" text-anchor="middle">${o.stopNums[n]}</text>`;
+  }
+  return s + '</svg>';
+}
+const LEGEND = `<div class="legend"><span><i style="background:#93c5fd;border-color:#1d4ed8"></i>explored</span><span><i style="background:#fdba74;border-color:#c2410c"></i>frontier</span><span><i style="background:#ef4444;border-color:#7f1d1d"></i>expanding now</span><span><i style="border-color:#059669"></i>start</span><span><i style="border-color:#9333ea"></i>goal</span><span><i style="background:#4f46e5;border-color:#312e81;border-radius:2px"></i>final path</span></div>`;
+
+// ---------------- Charts ----------------
+function lineChart({ series, w = 560, h = 230, xMin, xMax, yMin, yMax, xLabel = '', yLabel = '', vlines = [], fills = [] }) {
+  const all = series.flatMap(s => s.data);
+  xMin = xMin ?? Math.min(...all.map(p => p[0])); xMax = xMax ?? Math.max(...all.map(p => p[0]));
+  yMin = yMin ?? Math.min(...all.map(p => p[1])); yMax = yMax ?? Math.max(...all.map(p => p[1])); if (yMax === yMin) yMax = yMin + 1;
+  const L = 46, R = 12, T = series.some(x => x.label) ? 24 : 12, B = 34; const X = v => L + (v - xMin) / (xMax - xMin || 1) * (w - L - R), Y = v => T + (1 - (v - yMin) / (yMax - yMin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${w}px;height:auto;background:#fff">`;
+  for (let i = 0; i <= 4; i++) { const v = yMin + (yMax - yMin) * i / 4; s += `<line x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2f7"/><text x="${L - 6}" y="${Y(v) + 4}" font-size="10" text-anchor="end" fill="#64748b">${+v.toFixed(2)}</text>`; }
+  for (let i = 0; i <= 5; i++) { const v = xMin + (xMax - xMin) * i / 5; s += `<text x="${X(v)}" y="${h - B + 14}" font-size="10" text-anchor="middle" fill="#64748b">${+v.toFixed(1)}</text>`; }
+  s += `<line x1="${L}" x2="${L}" y1="${T}" y2="${h - B}" stroke="#94a3b8"/><line x1="${L}" x2="${w - R}" y1="${h - B}" y2="${h - B}" stroke="#94a3b8"/>`;
+  s += `<text x="${(L + w - R) / 2}" y="${h - 4}" font-size="11" text-anchor="middle" fill="#334155">${esc(xLabel)}</text><text x="12" y="${(T + h - B) / 2}" font-size="11" text-anchor="middle" fill="#334155" transform="rotate(-90 12 ${(T + h - B) / 2})">${esc(yLabel)}</text>`;
+  for (const f of fills) s += `<polygon points="${X(f.data[0][0])},${Y(yMin)} ${f.data.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')} ${X(f.data[f.data.length - 1][0])},${Y(yMin)}" fill="${f.color}" opacity="${f.opacity || 0.35}"/>`;
+  series.forEach(se => { s += `<polyline fill="none" stroke="${se.color}" stroke-width="${se.width || 2}" ${se.dash ? 'stroke-dasharray="5 4"' : ''} points="${se.data.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`; });
+  vlines.forEach(v => { s += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${T}" y2="${h - B}" stroke="${v.color}" stroke-width="2" stroke-dasharray="${v.dash || '0'}"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.color}" font-weight="700">${esc(v.label || '')}</text>`; });
+  let lx = L; series.filter(s => s.label).forEach(se => { s += `<rect x="${lx}" y="3" width="10" height="10" fill="${se.color}"/><text x="${lx + 14}" y="12" font-size="11" fill="#334155">${esc(se.label)}</text>`; lx += 26 + se.label.length * 6.6; });
+  return s + '</svg>';
+}
+window.UI.mapSVG = mapSVG; window.UI.lineChart = lineChart;
+
+// ---------------- Tabs ----------------
+const TABS = [
+  ['grp', 'Overview'], ['home', 'Agent Run (Dashboard)', '▶'], ['peas', 'Agent & PEAS', 'A'], ['map', 'Dhaka Area Map', 'M'],
+  ['grp', 'Search'], ['un', 'Uninformed Search', 'U'], ['inf', 'Informed Search (A*)', 'I'], ['tsp', 'TSP & Genetic Algorithm', 'T'],
+  ['grp', 'Reasoning'], ['csp', 'CSP: Rider Scheduling', 'C'], ['fol', 'First-Order Logic', 'L'], ['es', 'Expert System', 'E'],
+  ['grp', 'Uncertainty & Learning'], ['bayes', 'Uncertainty (Bayes)', 'B'], ['fuzzy', 'Fuzzy Logic', 'F'], ['ml', 'Machine Learning', 'ML'],
+  ['grp', 'Adversarial'], ['game', 'Game Search', 'G']
+];
+const inited = {}; const INIT = {};
+function show(id) {
+  document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('active', s.id === 'sec-' + id));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  if (!inited[id] && INIT[id]) { inited[id] = true; INIT[id](el('sec-' + id)); }
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  window.scrollTo(0, 0);
+}
+window.UI.show = show; window.UI.INIT = INIT; window.UI.TABS = TABS;
+window.UI.boot = function () {
+  el('nav').innerHTML = TABS.map(t => t[0] === 'grp' ? `<div class="grp">${t[1]}</div>` : `<button data-tab="${t[0]}"><span class="ic">${t[2]}</span>${t[1]}</button>`).join('');
+  el('main').innerHTML = TABS.filter(t => t[0] !== 'grp').map(t => `<section class="tab" id="sec-${t[0]}"></section>`).join('');
+  el('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.tab); });
+  const h = location.hash.slice(1); show(TABS.some(t => t[0] === h) ? h : 'home');
+};
+const head = (title, lead, explain) => `<h2>${title}</h2><p class="lead">${lead}</p>${explain ? `<div class="explain">${explain}</div>` : ''}`;
+Object.assign(window.UI, { head, fx, areaOpts, ALGO, SLOTS, zoneOf, LEGEND });
+
+// ---------------- PEAS ----------------
+INIT.peas = sec => {
+  sec.innerHTML = head('Agent & PEAS', 'Our system is one <b>utility-based agent</b>: it does not just reach a goal, it picks the action with the best score (less time, less cost, fewer late deliveries).') + `
+  <div class="grid g4">
+   <div class="card peas"><h3>P — Performance</h3><ul><li>Minimum total delivery time</li><li>Minimum distance / fuel cost</li><li>High on-time rate</li><li>Urgent orders served first</li></ul></div>
+   <div class="card peas" style="border-left-color:#0ea5e9"><h3>E — Environment</h3><ul><li>Dhaka area road graph (20 areas)</li><li>Orders (type, destination, time window)</li><li>Traffic level & time of day</li><li>Weather (rain)</li></ul></div>
+   <div class="card peas" style="border-left-color:#f59e0b"><h3>A — Actuators</h3><ul><li>Delivery route / tour</li><li>Rider + time-slot assignment</li><li>Priority list</li><li>Vehicle choice (bike / car)</li></ul></div>
+   <div class="card peas" style="border-left-color:#10b981"><h3>S — Sensors</h3><ul><li>Order input form</li><li>Traffic data (0–100%)</li><li>Clock (hour of day)</li><li>Weather feed (rain yes/no)</li></ul></div>
+  </div>
+  <div class="grid g2">
+   <div class="card"><h3>How the agent thinks (one cycle)</h3>
+    <svg viewBox="0 0 560 210" style="width:100%">
+     ${[['Percepts', 'orders, traffic,\nweather, time', 10, '#10b981'], ['World state', 'map + orders\n+ conditions', 150, '#0ea5e9'], ['Utility check', 'compare options\nby score', 290, '#4f46e5'], ['Actions', 'route, rider,\npriority', 430, '#f59e0b']].map(([t, d, x, c]) => `<rect x="${x}" y="40" width="120" height="80" rx="12" fill="#fff" stroke="${c}" stroke-width="2.5"/><text x="${x + 60}" y="66" text-anchor="middle" font-weight="700" font-size="13">${t}</text>${d.split('\n').map((l, i) => `<text x="${x + 60}" y="${88 + i * 15}" text-anchor="middle" font-size="11" fill="#475569">${l}</text>`).join('')}`).join('')}
+     ${[130, 270, 410].map(x => `<line x1="${x}" y1="80" x2="${x + 18}" y2="80" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>`).join('')}
+     <path d="M490 120 C490 185, 70 185, 70 120" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+     <text x="280" y="200" text-anchor="middle" font-size="11" fill="#64748b">actions change the environment → new percepts</text>
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+    </svg>
+    <p class="small muted">Utility used in the dashboard: U = Σ weight(priority) × (1 − P(late)) − 0.5 × total km.</p></div>
+   <div class="card"><h3>Environment properties</h3><table>
+    <tr><th>Property</th><th>Value</th><th>Why</th></tr>
+    <tr><td>Observable</td><td>Partially</td><td>Future traffic and rain are not known exactly</td></tr>
+    <tr><td>Deterministic</td><td>Stochastic</td><td>Same route can take different time</td></tr>
+    <tr><td>Episodic</td><td>Sequential</td><td>Each choice affects later deliveries</td></tr>
+    <tr><td>Static</td><td>Dynamic</td><td>Traffic changes while planning</td></tr>
+    <tr><td>Discrete</td><td>Discrete (graph)</td><td>Areas are nodes, roads are edges</td></tr>
+    <tr><td>Agents</td><td>Multi-agent</td><td>Rival couriers compete (see Game Search)</td></tr></table></div>
+  </div>
+  <div class="card"><h3>Which technique is used where</h3><table>
+   <tr><th>Topic</th><th>Used for</th><th>Tab</th></tr>
+   ${[['Uninformed search (BFS, DFS, UCS, IDS)', 'Route between two areas', 'un'], ['Informed search (Greedy, A*)', 'Faster optimal route with straight-line heuristic', 'inf'], ['TSP + Genetic algorithm', 'Order of multi-stop deliveries', 'tsp'], ['CSP (backtracking, MRV, forward checking)', 'Rider ↔ time-slot assignment', 'csp'], ['First-order logic', 'Bike or car? (rules + facts)', 'fol'], ['Rule-based expert system', 'Order priority (forward chaining)', 'es'], ['Uncertainty (Bayes, certainty factors)', 'P(late | rain, rush hour)', 'bayes'], ['Fuzzy logic (Mamdani)', 'Traffic delay in minutes', 'fuzzy'], ['Machine learning (DT, NB, NN)', 'Predict on-time vs late', 'ml'], ['Game search (minimax, α-β)', 'Rival couriers competing for orders', 'game']]
+     .map(([a, b, t]) => `<tr><td>${a}</td><td>${b}</td><td><button class="btn sm ghost" onclick="UI.show('${t}')">open</button></td></tr>`).join('')}</table></div>`;
+};
+
+// ---------------- Map tab ----------------
+INIT.map = sec => {
+  sec.innerHTML = head('Dhaka Area Map', 'A hand-made graph of 20 Dhaka areas. Nodes are areas, edges are main roads with approximate distances in km. Positions roughly follow real geography (north at top).') +
+    `<div class="split"><div class="card">${mapSVG({})}</div><div class="card"><h3>Roads (edges) — ${G.edges.length} total</h3><div class="tbl-wrap" style="max-height:560px"><table><tr><th>From</th><th>To</th><th>Road km</th><th>Straight-line km</th></tr>${G.edges.map(e => `<tr><td>${e.a}</td><td>${e.b}</td><td>${e.km}</td><td class="muted">${fx(C.euclid(G.pos[e.a], G.pos[e.b]), 2)}</td></tr>`).join('')}</table></div>
+    <p class="small muted">Road km = straight-line km × a winding factor (1.2–1.35), rounded up. So road km is never shorter than straight-line km — this makes the A* heuristic admissible. All values are planning approximations, not survey data.</p></div></div>`;
+};
+})();
+
+(function () {
+'use strict';
+const C = window.Core, G = C.G, U = window.UI, { el, esc, head, fx, areaOpts, ALGO, mapSVG, lineChart, LEGEND, SLOTS } = U;
+
+// ---------------- Search (shared component) ----------------
+function searchTab(sec, kind) {
+  const algos = kind === 'un' ? ['bfs', 'dfs', 'ucs', 'ids'] : ['greedy', 'astar'];
+  const p = kind;
+  sec.innerHTML = (kind === 'un'
+    ? head('Uninformed Search', 'These algorithms know nothing about where the goal is. They just explore the road graph in a fixed way until they reach the destination.', '<b>BFS</b> explores level by level (fewest roads). <b>DFS</b> goes deep first (fast but not shortest). <b>UCS</b> always expands the cheapest-so-far path (shortest km). <b>IDS</b> runs depth-limited DFS with limit 0, 1, 2… (fewest roads, low memory).')
+    : head('Informed Search (Greedy & A*)', 'These use a <b>heuristic</b> h(n) = straight-line km from an area to the goal, so they head towards the destination and expand fewer nodes.', '<b>Greedy</b> picks the node with the smallest h(n) — fast, but may not be shortest. <b>A*</b> picks the smallest f(n) = g(n) + h(n) — guaranteed shortest because straight-line distance never over-estimates the road distance (admissible).')) + `
+  <div class="card"><div class="row">
+    <label>From <select id="${p}-s">${areaOpts('Uttara')}</select></label>
+    <label>To <select id="${p}-t">${areaOpts('Old Dhaka')}</select></label>
+    <label>Algorithm <select id="${p}-a">${algos.map(a => `<option value="${a}" ${a === (kind === 'un' ? 'bfs' : 'astar') ? 'selected' : ''}>${ALGO[a]}</option>`).join('')}</select></label>
+    <button class="btn" id="${p}-run">Run</button><button class="btn ghost" id="${p}-step">Step ▸</button><button class="btn ghost" id="${p}-play">Animate</button><button class="btn ghost" id="${p}-end">Show result</button>
+    <label class="inline small">speed <input type="range" id="${p}-spd" min="50" max="1000" value="350" style="width:110px"></label>
+  </div></div>
+  <div class="split"><div class="card"><div id="${p}-map"></div>${LEGEND}</div>
+   <div><div class="card"><h3>Step-by-step trace</h3><div id="${p}-info" class="muted">Press <b>Run</b>, then <b>Step</b> or <b>Animate</b>.</div></div>
+   <div class="card"><h3>Result</h3><div id="${p}-res" class="muted">—</div></div>
+   <div class="card"><h3>Compare all 6 algorithms (same start & goal)</h3><div id="${p}-cmp"></div></div></div></div>`;
+  const st = { res: null, i: -1, timer: null };
+  const S = () => el(p + '-s').value, T = () => el(p + '-t').value, A = () => el(p + '-a').value;
+  const hv = () => kind === 'inf' ? Object.fromEntries(G.nodes.map(n => [n, C.h(n, T())])) : null;
+  function draw() {
+    const r = st.res; if (!r) { el(p + '-map').innerHTML = mapSVG({ src: S(), dst: T(), hvals: hv() }); return; }
+    const done = st.i >= r.trace.length - 1, tr = r.trace[Math.max(0, st.i)];
+    if (st.i < 0) { el(p + '-map').innerHTML = mapSVG({ src: S(), dst: T(), hvals: hv() }); return; }
+    el(p + '-map').innerHTML = mapSVG({ src: S(), dst: T(), hvals: hv(), explored: tr.explored, frontier: tr.frontier.map(f => f.n), current: tr.node, path: done ? r.path : null, showPathNodes: done });
+    const fr = tr.frontier.slice().sort((a, b) => (r.algo === 'bfs' || r.algo === 'dfs') ? 0 : a.f - b.f);
+    let info = `<div><b>Step ${st.i + 1} / ${r.trace.length}</b> — expanding <b style="color:#dc2626">${esc(tr.node)}</b> (g = ${tr.g} km${kind === 'inf' ? `, h = ${fx(C.h(tr.node, T()))}, f = ${tr.f}` : ''})</div>`;
+    if (r.algo === 'ids') info += `<div class="small">Depth limit = <b>${tr.limit}</b>, current depth = ${tr.depth}. Current path: ${tr.explored.concat(tr.node).map(esc).join(' → ')}</div>`;
+    else info += `<h4>Frontier (${r.algo === 'bfs' ? 'FIFO queue' : r.algo === 'dfs' ? 'LIFO stack — last item popped next' : 'priority queue, smallest first'})</h4><div class="tbl-wrap" style="max-height:200px"><table><tr><th>Node</th><th>g (km)</th>${kind === 'inf' ? '<th>h</th>' : ''}${r.algo !== 'bfs' && r.algo !== 'dfs' ? '<th>priority</th>' : ''}</tr>${fr.map(f => `<tr><td>${esc(f.n)}</td><td>${f.g}</td>${kind === 'inf' ? `<td>${fx(C.h(f.n, T()))}</td>` : ''}${r.algo !== 'bfs' && r.algo !== 'dfs' ? `<td>${f.f}</td>` : ''}</tr>`).join('') || '<tr><td colspan=4 class="muted">empty</td></tr>'}</table></div>
+      <div class="small" style="margin-top:6px"><b>Explored:</b> ${tr.explored.map(esc).join(', ') || '—'}</div>`;
+    if (done) info += `<div class="ok" style="margin-top:6px"><b>Goal reached.</b></div>`;
+    el(p + '-info').innerHTML = info;
+    el(p + '-res').innerHTML = done ? `<div class="grid g3"><div class="kpi"><div class="v">${r.cost} km</div><div class="k">path cost</div></div><div class="kpi"><div class="v">${r.expanded}</div><div class="k">nodes expanded</div></div><div class="kpi"><div class="v">${r.path.length - 1}</div><div class="k">roads used</div></div></div><p><b>Path:</b> ${r.path.map(esc).join(' → ')}</p>` : '<span class="muted">running…</span>';
+  }
+  function run() { stop(); st.res = C.search(A(), S(), T()); st.i = -1; draw(); compare(); el(p + '-info').innerHTML = `Ready: ${st.res.trace.length} steps. Press <b>Step</b> or <b>Animate</b>.`; el(p + '-res').innerHTML = '<span class="muted">—</span>'; }
+  function step() { if (!st.res) run(); if (st.i < st.res.trace.length - 1) st.i++; draw(); if (st.i >= st.res.trace.length - 1) stop(); }
+  function stop() { if (st.timer) clearInterval(st.timer); st.timer = null; }
+  function play() { if (!st.res || st.i >= st.res.trace.length - 1) run(); stop(); st.timer = setInterval(step, +el(p + '-spd').value); }
+  function compare() {
+    const opt = C.spPath(S(), T()).cost;
+    el(p + '-cmp').innerHTML = `<table><tr><th>Algorithm</th><th>Cost (km)</th><th>Nodes expanded</th><th>Roads</th><th>Shortest?</th><th>Path</th></tr>${['bfs', 'dfs', 'ucs', 'ids', 'greedy', 'astar'].map(a => { const r = C.search(a, S(), T()); return `<tr ${a === A() ? 'style="background:#eef2ff"' : ''}><td><b>${ALGO[a]}</b></td><td>${r.cost}</td><td>${r.expanded}</td><td>${r.path.length - 1}</td><td>${Math.abs(r.cost - opt) < 0.05 ? '<span class="badge b-ok">yes</span>' : '<span class="badge b-bad">no</span>'}</td><td class="small">${r.path.map(esc).join(' → ')}</td></tr>`; }).join('')}</table>
+    <p class="small muted">True shortest distance (Dijkstra check) = ${opt} km. h(start) = ${fx(C.h(S(), T()))} km ≤ ${opt} km, so the heuristic is admissible here (checked for all 400 pairs in the unit tests).</p>`;
+  }
+  el(p + '-run').onclick = run; el(p + '-step').onclick = step; el(p + '-play').onclick = play;
+  el(p + '-end').onclick = () => { if (!st.res) run(); stop(); st.i = st.res.trace.length - 1; draw(); };
+  [p + '-s', p + '-t', p + '-a'].forEach(id => el(id).onchange = () => { stop(); st.res = null; run(); });
+  run(); st.i = st.res.trace.length - 1; draw();
+}
+U.INIT.un = sec => searchTab(sec, 'un'); U.INIT.inf = sec => searchTab(sec, 'inf');
+
+// ---------------- TSP ----------------
+U.INIT.tsp = sec => {
+  const sel = new Set(['Uttara', 'Gulshan 1', 'Dhanmondi', 'Motijheel', 'Mirpur 10', 'Rampura', 'Old Dhaka']);
+  sec.innerHTML = head('TSP: Multi-stop Delivery Route', 'One rider leaves the depot, visits every selected stop once, and returns. We compare three methods. The distance between two stops is the shortest road distance.', '<b>Nearest neighbour</b>: always go to the closest unvisited stop (fast, not always best). <b>Genetic algorithm</b>: evolves a population of routes using tournament selection, order crossover (OX), swap mutation and elitism. <b>Brute force</b>: tries every order — exact, but only possible for ≤ 8 stops (8! = 40,320 routes).') + `
+  <div class="card"><div class="row"><label>Depot <select id="tsp-depot">${areaOpts('Karwan Bazar')}</select></label><span class="small muted">Click areas to choose delivery stops:</span></div><div class="chips" id="tsp-chips" style="margin-top:8px"></div>
+  <div class="row"><b class="small">GA settings:</b><label>Population <input type="number" id="ga-pop" value="60" min="4" max="500"></label><label>Generations <input type="number" id="ga-gen" value="150" min="1" max="2000"></label><label>Mutation rate <input type="number" id="ga-mut" value="0.05" step="0.01" min="0" max="1"></label><label>Tournament k <input type="number" id="ga-k" value="3" min="2" max="10"></label><label>Elitism <input type="number" id="ga-el" value="2" min="0" max="20"></label><label>Seed <input type="number" id="ga-seed" value="42"></label>
+  <button class="btn" id="tsp-run">Solve</button><button class="btn ghost" id="tsp-anim">Animate GA</button></div></div>
+  <div class="split"><div class="card"><div class="row" id="tsp-show"></div><div id="tsp-map" style="margin-top:8px"></div><div class="legend"><span><i style="background:#0f172a;border-radius:2px"></i>depot</span><span><i style="background:#fde047;border-color:#a16207"></i>stop</span><span><i style="background:#b45309;border-color:#b45309"></i>visit order</span></div></div>
+  <div><div class="card"><h3>Results</h3><div id="tsp-res"></div></div><div class="card"><h3>GA fitness over generations</h3><div id="tsp-chart"></div><p class="small muted">Fitness = 1 / tour length, so lower km = fitter. Chart shows best-so-far and population average tour length.</p></div></div></div>`;
+  const chips = () => { const d = el('tsp-depot').value; el('tsp-chips').innerHTML = G.nodes.filter(n => n !== d).map(n => `<span class="chip ${sel.has(n) ? 'on' : ''}" data-n="${esc(n)}">${esc(n)}</span>`).join('') + `<span class="small muted" style="align-self:center">&nbsp;${[...sel].filter(n => n !== d).length} selected</span>`; };
+  el('tsp-chips').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; const n = c.dataset.n; sel.has(n) ? sel.delete(n) : sel.add(n); chips(); };
+  el('tsp-depot').onchange = () => { sel.delete(el('tsp-depot').value); chips(); };
+  let R = null, showing = 'ga', timer = null;
+  function drawMap(order) { const pts = R.pts; const ord = order || R[showing].order; const full = C.expandTour(pts, ord); const nums = {}; ord.forEach((ix, i) => nums[pts[ix]] = i + 1);
+    el('tsp-map').innerHTML = mapSVG({ tour: full, stops: pts.slice(1), depot: pts[0], stopNums: nums }); }
+  function drawShow() { el('tsp-show').innerHTML = ['nn', 'ga', 'bf'].filter(k => R[k]).map(k => `<button class="btn sm ${k === showing ? '' : 'ghost'}" data-k="${k}">${{ nn: 'Nearest neighbour', ga: 'Genetic algorithm', bf: 'Brute force (optimal)' }[k]} — ${R[k].cost} km</button>`).join(''); }
+  el('tsp-show').onclick = e => { const b = e.target.closest('button'); if (!b) return; showing = b.dataset.k; drawShow(); drawMap(); };
+  function solve() {
+    if (timer) clearInterval(timer); const d = el('tsp-depot').value; const stops = [...sel].filter(n => n !== d);
+    if (stops.length < 2) { el('tsp-res').innerHTML = '<span class="bad">Pick at least 2 stops.</span>'; return; }
+    const pts = [d, ...stops], M = C.distMatrix(pts); const t0 = performance.now();
+    const nn = C.tspNN(M); const t1 = performance.now(); const ga = C.tspGA(M, { pop: +el('ga-pop').value, gens: +el('ga-gen').value, mut: +el('ga-mut').value, tour: +el('ga-k').value, elite: +el('ga-el').value, seed: +el('ga-seed').value }); const t2 = performance.now();
+    const bf = stops.length <= 8 ? C.tspBrute(M) : null; const t3 = performance.now();
+    R = { pts, M, nn, ga, bf }; showing = 'ga'; drawShow(); drawMap();
+    const name = o => [d, ...o.map(i => pts[i]), d].map(esc).join(' → ');
+    const best = bf ? bf.cost : Math.min(nn.cost, ga.cost);
+    el('tsp-res').innerHTML = `<table><tr><th>Method</th><th>Tour km</th><th>Gap vs best</th><th>Time</th></tr>
+      <tr><td>Nearest neighbour</td><td>${nn.cost}</td><td>${fx((nn.cost / best - 1) * 100)}%</td><td>${fx(t1 - t0, 2)} ms</td></tr>
+      <tr><td>Genetic algorithm</td><td>${ga.cost}</td><td>${fx((ga.cost / best - 1) * 100)}%</td><td>${fx(t2 - t1, 1)} ms</td></tr>
+      <tr><td>Brute force</td><td>${bf ? bf.cost : '—'}</td><td>${bf ? '0.0% (optimal)' : 'skipped (> 8 stops)'}</td><td>${bf ? fx(t3 - t2, 1) + ' ms, ' + bf.evaluated.toLocaleString() + ' tours' : ''}</td></tr></table>
+      <p class="small"><b>GA tour:</b> ${name(ga.order)}</p><p class="small"><b>NN tour:</b> ${name(nn.order)}</p>${bf ? `<p class="small"><b>Optimal:</b> ${name(bf.order)}</p>` : ''}
+      <details><summary>Distance matrix (shortest road km between stops)</summary><div class="tbl-wrap"><table><tr><th></th>${pts.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${M.map((r, i) => `<tr><th>${esc(pts[i])}</th>${r.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</table></div></details>`;
+    el('tsp-chart').innerHTML = lineChart({ series: [{ data: ga.history.map(h => [h.gen, h.avg]), color: '#94a3b8', label: 'population average' }, { data: ga.history.map(h => [h.gen, h.best]), color: '#4f46e5', label: 'best tour', width: 2.5 }].concat(bf ? [{ data: [[0, bf.cost], [ga.history.length - 1, bf.cost]], color: '#059669', label: 'optimal', dash: true }] : []), xLabel: 'generation', yLabel: 'tour length (km)' });
+  }
+  el('tsp-run').onclick = solve;
+  el('tsp-anim').onclick = () => { if (!R) solve(); if (timer) clearInterval(timer); let g = 0; const hist = R.ga.history; showing = 'ga'; drawShow();
+    timer = setInterval(() => { const hh = hist[g]; drawMap(hh.order); el('tsp-show').insertAdjacentHTML('beforeend', ''); el('tsp-show').querySelector('[data-k=ga]').textContent = `Genetic algorithm — gen ${hh.gen}: ${hh.best} km`; g += Math.max(1, Math.floor(hist.length / 60)); if (g >= hist.length) { clearInterval(timer); drawShow(); drawMap(); } }, 80); };
+  chips(); solve();
+};
+
+// ---------------- CSP ----------------
+const CSP_DEFAULT = () => ({
+  riders: [{ id: 'Rahim', capacity: 1, zones: ['North', 'Central'], vehicle: 'bike' }, { id: 'Karim', capacity: 2, zones: ['Central', 'South'], vehicle: 'car' }, { id: 'Sumi', capacity: 1, zones: ['North', 'South'], vehicle: 'bike' }],
+  orders: [['O1', 0, 3, 'North'], ['O2', 0, 1, 'Central'], ['O3', 0, 0, 'North'], ['O4', 1, 2, 'South'], ['O5', 0, 1, 'North'], ['O6', 2, 3, 'South'], ['O7', 1, 1, 'North'], ['O8', 0, 0, 'North'], ['O9', 2, 2, 'North'], ['O10', 3, 3, 'North']].map(([id, a, b, zone]) => ({ id, window: [a, b], zone, vehicle: 'any' }))
+});
+U.CSP_DEFAULT = CSP_DEFAULT;
+U.INIT.csp = sec => {
+  let D = CSP_DEFAULT();
+  sec.innerHTML = head('CSP: Assign Riders to Time Slots', 'Each order (variable) must get a rider + time slot (value). Constraints: the slot must be inside the order’s delivery window, the rider must cover the order’s zone, car-only orders need a car, and a rider can carry at most <i>capacity</i> orders per slot.', '<b>Backtracking</b> assigns one order at a time and undoes a choice when it gets stuck. <b>MRV</b> (minimum remaining values) picks the order with the fewest options first. <b>Forward checking</b> removes values that became impossible from other orders right after each assignment, so dead ends are found early. Try turning MRV/FC off and compare the backtrack count.') + `
+  <div class="grid g2"><div class="card"><h3>Riders</h3><div id="csp-riders"></div><div class="row"><button class="btn sm ghost" id="csp-addr">+ rider</button></div></div>
+  <div class="card"><h3>Orders</h3><div class="tbl-wrap" id="csp-orders"></div><div class="row"><button class="btn sm ghost" id="csp-addo">+ order</button></div></div></div>
+  <div class="card"><div class="row"><label class="inline"><input type="checkbox" id="csp-mrv" checked> MRV heuristic</label><label class="inline"><input type="checkbox" id="csp-fc" checked> Forward checking</label><label class="inline"><input type="checkbox" id="csp-zone" checked> Zone constraint</label>
+   <button class="btn" id="csp-solve">Solve</button><button class="btn ghost" id="csp-cmp">Compare 4 settings</button><button class="btn ghost" id="csp-reset">Load default</button><button class="btn red" id="csp-bad">Load impossible example</button></div></div>
+  <div class="grid g2"><div class="card"><h3>Assignment</h3><div id="csp-out"></div></div><div class="card"><h3>Search log</h3><pre id="csp-log"></pre></div></div>`;
+  const slotOpts = v => SLOTS.map((s, i) => `<option value="${i}" ${i === v ? 'selected' : ''}>${s}</option>`).join('');
+  function drawTables() {
+    el('csp-riders').innerHTML = `<table><tr><th>Name</th><th>Capacity / slot</th><th>Vehicle</th><th>Zones</th><th></th></tr>${D.riders.map((r, i) => `<tr><td><input type="text" data-r="${i}" data-f="id" value="${esc(r.id)}"></td><td><input type="number" min="0" max="5" data-r="${i}" data-f="capacity" value="${r.capacity}" style="width:60px"></td><td><select data-r="${i}" data-f="vehicle"><option ${r.vehicle === 'bike' ? 'selected' : ''}>bike</option><option ${r.vehicle === 'car' ? 'selected' : ''}>car</option></select></td><td>${['North', 'Central', 'South'].map(z => `<label class="inline small"><input type="checkbox" data-r="${i}" data-z="${z}" ${r.zones.includes(z) ? 'checked' : ''}>${z}</label>`).join(' ')}</td><td><button class="btn sm red" data-delr="${i}">×</button></td></tr>`).join('')}</table>`;
+    el('csp-orders').innerHTML = `<table><tr><th>Order</th><th>Earliest slot</th><th>Latest slot</th><th>Zone</th><th>Vehicle</th><th></th></tr>${D.orders.map((o, i) => `<tr><td><input type="text" data-o="${i}" data-f="id" value="${esc(o.id)}" style="width:60px"></td><td><select data-o="${i}" data-f="w0">${slotOpts(o.window[0])}</select></td><td><select data-o="${i}" data-f="w1">${slotOpts(o.window[1])}</select></td><td><select data-o="${i}" data-f="zone">${['North', 'Central', 'South'].map(z => `<option ${o.zone === z ? 'selected' : ''}>${z}</option>`).join('')}</select></td><td><select data-o="${i}" data-f="vehicle"><option ${o.vehicle !== 'car' ? 'selected' : ''} value="any">any</option><option ${o.vehicle === 'car' ? 'selected' : ''} value="car">car only</option></select></td><td><button class="btn sm red" data-delo="${i}">×</button></td></tr>`).join('')}</table>`;
+  }
+  sec.addEventListener('change', e => { const t = e.target; if (t.dataset.r !== undefined) { const r = D.riders[+t.dataset.r]; if (t.dataset.z) { r.zones = t.checked ? [...new Set(r.zones.concat(t.dataset.z))] : r.zones.filter(z => z !== t.dataset.z); } else if (t.dataset.f === 'capacity') r.capacity = Math.max(0, +t.value); else r[t.dataset.f] = t.value.trim() || r[t.dataset.f]; }
+    if (t.dataset.o !== undefined) { const o = D.orders[+t.dataset.o]; const f = t.dataset.f; if (f === 'w0') o.window[0] = +t.value; else if (f === 'w1') o.window[1] = +t.value; else o[f] = t.value.trim() || o[f]; if (o.window[0] > o.window[1]) { o.window[1] = o.window[0]; drawTables(); } } });
+  sec.addEventListener('click', e => { const t = e.target; if (t.dataset.delr) { D.riders.splice(+t.dataset.delr, 1); drawTables(); } if (t.dataset.delo) { D.orders.splice(+t.dataset.delo, 1); drawTables(); } });
+  el('csp-addr').onclick = () => { D.riders.push({ id: 'Rider' + (D.riders.length + 1), capacity: 1, zones: ['North', 'Central', 'South'], vehicle: 'bike' }); drawTables(); };
+  el('csp-addo').onclick = () => { D.orders.push({ id: 'O' + (D.orders.length + 1), window: [0, 3], zone: 'Central', vehicle: 'any' }); drawTables(); };
+  const opts = () => ({ orders: D.orders, riders: D.riders, slots: SLOTS, useMRV: el('csp-mrv').checked, useFC: el('csp-fc').checked, useZones: el('csp-zone').checked });
+  function solve() {
+    const ids = new Set(); for (const x of D.riders.concat(D.orders)) { if (ids.has(x.id)) { el('csp-out').innerHTML = `<span class="bad">Duplicate name "${esc(x.id)}" — names must be unique.</span>`; return; } ids.add(x.id); }
+    const r = C.solveCSP(opts());
+    const kp = `<div class="grid g3" style="margin-bottom:10px"><div class="kpi"><div class="v ${r.ok ? 'ok' : 'bad'}">${r.ok ? 'Solved' : 'No solution'}</div><div class="k">result</div></div><div class="kpi"><div class="v">${r.stats.backtracks}</div><div class="k">backtracks</div></div><div class="kpi"><div class="v">${r.stats.assignments}</div><div class="k">assignments tried</div></div></div>`;
+    if (!r.ok) { el('csp-out').innerHTML = kp + `<div class="explain" style="background:#fef2f2;border-color:#fecaca;color:#7f1d1d">No assignment satisfies every constraint. ${r.emptyAtStart.length ? 'These orders have <b>no possible value</b> at all: ' + r.emptyAtStart.map(esc).join(', ') + ' (check window / zone / vehicle).' : 'The search tried every option and ran out — e.g. too many orders want the same slot in the same zone. Add a rider, raise capacity or widen a window.'}</div>`; }
+    else { const errs = C.checkCSP(r.assignment, opts());
+      el('csp-out').innerHTML = kp + `<table><tr><th>Rider</th>${SLOTS.map(s => `<th>${s}</th>`).join('')}</tr>${D.riders.map(rd => `<tr><td><b>${esc(rd.id)}</b><div class="small muted">${rd.vehicle}, cap ${rd.capacity}, ${rd.zones.join('/')}</div></td>${SLOTS.map((_, si) => `<td>${D.orders.filter(o => r.assignment[o.id] === rd.id + '|' + si).map(o => `<span class="badge b-NORMAL">${esc(o.id)} · ${o.zone}</span>`).join(' ') || '<span class="muted">—</span>'}</td>`).join('')}</tr>`).join('')}</table>
+      <p class="small ${errs.length ? 'bad' : 'ok'}">Constraint check: ${errs.length ? errs.join('; ') : 'all constraints satisfied ✓'}</p>`; }
+    el('csp-log').textContent = r.log.join('\n') + (r.log.length >= 400 ? '\n… (log truncated)' : '');
+  }
+  el('csp-solve').onclick = solve;
+  el('csp-cmp').onclick = () => { const rows = [[true, true], [true, false], [false, true], [false, false]].map(([m, f]) => { const r = C.solveCSP(Object.assign(opts(), { useMRV: m, useFC: f })); return `<tr><td>${m ? '✓' : '✗'}</td><td>${f ? '✓' : '✗'}</td><td>${r.ok ? 'solved' : 'no solution'}</td><td>${r.stats.assignments}</td><td><b>${r.stats.backtracks}</b></td></tr>`; });
+    el('csp-out').innerHTML = `<table><tr><th>MRV</th><th>Forward checking</th><th>Result</th><th>Assignments</th><th>Backtracks</th></tr>${rows.join('')}</table><p class="small muted">Fewer backtracks = smarter search. Press Solve to see the assignment.</p>`; };
+  el('csp-reset').onclick = () => { D = CSP_DEFAULT(); drawTables(); solve(); };
+  el('csp-bad').onclick = () => { D = CSP_DEFAULT(); D.orders.push({ id: 'O11', window: [0, 0], zone: 'North', vehicle: 'any' }, { id: 'O12', window: [0, 0], zone: 'North', vehicle: 'any' }); drawTables(); solve(); };
+  drawTables(); solve();
+};
+})();
+
+(function () {
+'use strict';
+const C = window.Core, G = C.G, U = window.UI, { el, esc, head, fx, lineChart } = U;
+
+// ---------------- First-order logic ----------------
+const KB_RULES = `% ---- Rules (Horn clauses). Variables start with a capital letter ----
+needsCar(X) :- fragile(X), far(X).
+needsCar(X) :- heavy(X).
+needsCar(X) :- bulky(X).
+needsColdBox(X) :- perishable(X), far(X).
+useBike(X) :- order(X), not needsCar(X).
+canCarry(R, X) :- rider(R), hasCar(R), needsCar(X).
+canCarry(R, X) :- rider(R), order(X), not needsCar(X).`;
+const KB_FACTS = `% ---- Facts ----
+order(o1). order(o2). order(o3). order(o4).
+fragile(o1). far(o1).
+heavy(o2).
+perishable(o3). far(o3).
+fragile(o4).
+rider(rahim). rider(karim). hasCar(karim).`;
+U.KB_RULES = KB_RULES;
+U.INIT.fol = sec => {
+  sec.innerHTML = head('First-Order Logic: Bike or Car?', 'Facts and rules are written in Prolog style. The engine answers questions by <b>backward chaining</b>: it starts from the question and works back to known facts, unifying variables like X along the way.', 'Read <code>needsCar(X) :- fragile(X), far(X).</code> as: ∀X fragile(X) ∧ far(X) ⇒ needsCar(X). <code>not</code> means “cannot be proved” (negation as failure). Try queries like <code>useBike(X)</code> or <code>canCarry(R, o1)</code>.') + `
+  <div class="grid g2"><div class="card"><h3>Knowledge base (editable)</h3><textarea id="fol-kb" rows="20"></textarea>
+   <div class="row"><input type="text" id="fol-fact" placeholder="new fact e.g. heavy(o4)" style="width:220px"><button class="btn sm" id="fol-add">Add fact</button><button class="btn sm ghost" id="fol-reset">Reset KB</button></div><div id="fol-err" class="small bad"></div></div>
+  <div><div class="card"><h3>Ask a question</h3><div class="row"><input type="text" id="fol-q" value="needsCar(X)" style="width:240px"><button class="btn" id="fol-run">Prove</button></div>
+   <div class="row chips" id="fol-ex">${['needsCar(X)', 'useBike(X)', 'needsCar(o3)', 'needsColdBox(X)', 'canCarry(R, o1)', 'canCarry(rahim, X)'].map(q => `<span class="chip">${q}</span>`).join('')}</div>
+   <div id="fol-ans" style="margin-top:12px"></div></div>
+   <div class="card"><h3>Proof trace (backward chaining)</h3><pre id="fol-trace"></pre></div></div></div>`;
+  el('fol-kb').value = KB_RULES + '\n\n' + KB_FACTS;
+  function run() {
+    const kb = C.parseKB(el('fol-kb').value); el('fol-err').textContent = kb.errors.join(' | ');
+    try { const r = C.prove(kb.clauses, el('fol-q').value);
+      el('fol-ans').innerHTML = r.yes ? `<div class="badge b-ok" style="font-size:13px">YES</div> ${r.vars.length ? `<table style="margin-top:8px"><tr>${r.vars.map(v => `<th>${v}</th>`).join('')}</tr>${r.solutions.map(s => `<tr>${r.vars.map(v => `<td>${esc(s[v])}</td>`).join('')}</tr>`).join('')}</table>` : ''}` : `<div class="badge b-bad" style="font-size:13px">NO</div> <span class="muted small">cannot be proved from the knowledge base</span>`;
+      el('fol-trace').textContent = r.trace.slice(0, 600).join('\n') + (r.trace.length > 600 ? '\n…' : '');
+    } catch (e) { el('fol-ans').innerHTML = `<span class="bad">${esc(e.message)}</span>`; }
+  }
+  el('fol-run').onclick = run; el('fol-q').onkeydown = e => { if (e.key === 'Enter') run(); };
+  el('fol-ex').onclick = e => { const c = e.target.closest('.chip'); if (c) { el('fol-q').value = c.textContent; run(); } };
+  el('fol-add').onclick = () => { let f = el('fol-fact').value.trim(); if (!f) return; if (!f.endsWith('.')) f += '.'; el('fol-kb').value += '\n' + f; el('fol-fact').value = ''; run(); };
+  el('fol-reset').onclick = () => { el('fol-kb').value = KB_RULES + '\n\n' + KB_FACTS; run(); };
+  run();
+};
+
+// ---------------- Expert system ----------------
+U.INIT.es = sec => {
+  sec.innerHTML = head('Rule-based Expert System: Order Priority', 'IF–THEN rules decide each order’s priority. The engine uses <b>forward chaining</b>: start from the facts about the order, fire matching rules, add new facts, repeat until nothing new can fire.', 'When several rules match at once (the <b>conflict set</b>), a <b>conflict-resolution strategy</b> picks one: highest <i>salience</i> (importance), most <i>specific</i> (most conditions), or most <i>recent</i> facts. A rule fires only once (refraction). Priority rules need “priority not decided yet”, so the first winner decides.') + `
+  <div class="grid g2"><div class="card"><h3>Order facts (working memory input)</h3><div class="row">
+   <label>Type <select id="es-type"><option>food</option><option>medicine</option><option>document</option><option>parcel</option><option>electronics</option></select></label>
+   <label>Distance (km) <input type="number" id="es-dist" value="11" min="0" max="40" step="0.5"></label></div>
+   <div class="row"><label class="inline"><input type="checkbox" id="es-express"> express</label><label class="inline"><input type="checkbox" id="es-vip"> VIP customer</label><label class="inline"><input type="checkbox" id="es-fragile"> fragile</label></div>
+   <div class="row"><label>Conflict resolution <select id="es-strat"><option value="salience">Salience, then specificity</option><option value="specificity">Specificity, then salience</option><option value="recency">Recency, then salience</option><option value="order">Rule order (textual)</option></select></label><button class="btn" id="es-run">Run inference</button></div>
+   <div id="es-result" style="margin-top:14px"></div></div>
+  <div class="card"><h3>Rule base</h3><table><tr><th>ID</th><th>IF</th><th>THEN</th><th>Salience</th></tr>${C.DEFAULT_RULES.map(r => `<tr><td><b>${r.id}</b></td><td class="small">${r.if.map(c => c === '!priority' ? '<i>priority not set</i>' : c.startsWith('!') ? 'NOT ' + c.slice(1) : c).join(' AND ') || 'TRUE'}</td><td class="small">${Object.entries(r.then).map(([k, v]) => v === true ? k : k + ' = ' + v).join(', ')}</td><td>${r.salience}</td></tr>`).join('')}</table></div></div>
+  <div class="card"><h3>Inference trace</h3><div id="es-trace"></div></div>`;
+  function run() {
+    const wm0 = { type: el('es-type').value, distance: +el('es-dist').value }; if (el('es-express').checked) wm0.express = true; if (el('es-vip').checked) wm0.vip = true; if (el('es-fragile').checked) wm0.fragile = true;
+    const r = C.forwardChain(wm0, C.DEFAULT_RULES, el('es-strat').value);
+    el('es-result').innerHTML = `<div>Final priority: <span class="badge b-${r.priority}" style="font-size:15px">${r.priority}</span></div><h4>Working memory after inference</h4><div class="chips">${Object.entries(r.wm).map(([k, v]) => `<span class="chip ${k in wm0 ? '' : 'on'}">${v === true ? k : k + ' = ' + v}</span>`).join('')}</div><p class="small muted">Yellow = facts added by rules.</p>`;
+    el('es-trace').innerHTML = `<table><tr><th>Cycle</th><th>Conflict set (rules that match)</th><th>Chosen</th><th>Adds</th></tr>${r.trace.map(t => `<tr><td>${t.cycle}</td><td>${t.conflictSet.map(id => id === t.chosen ? `<b>${id}</b>` : id).join(', ')}</td><td><b>${t.chosen}</b> <span class="small muted">${esc(t.name)}</span></td><td class="small">${Object.entries(t.adds).map(([k, v]) => v === true ? k : k + ' = ' + v).join(', ')}</td></tr>`).join('')}</table><p class="small muted">Stops when no unfired rule matches (fixed point).</p>`;
+  }
+  ['es-type', 'es-dist', 'es-express', 'es-vip', 'es-fragile', 'es-strat'].forEach(id => el(id).onchange = run); el('es-run').onclick = run; run();
+};
+
+// ---------------- Bayes ----------------
+U.BAYES_DEFAULT = { late: 0.3, rainL: 0.6, rainO: 0.2, rushL: 0.7, rushO: 0.3 };
+U.INIT.bayes = sec => {
+  const d = U.BAYES_DEFAULT;
+  sec.innerHTML = head('Uncertainty: Will the Delivery be Late?', 'We never know for sure if a delivery will be late. <b>Bayes’ rule</b> updates the probability when we observe evidence (rain, rush hour). We assume rain and rush hour are independent given late/on-time (naive Bayes).', 'P(Late | e) = P(e | Late)·P(Late) / P(e), where P(e) = P(e|Late)P(Late) + P(e|OnTime)P(OnTime). Change the numbers and evidence to see the update.') + `
+  <div class="grid g2"><div class="card"><h3>Probabilities (editable)</h3><table>
+   <tr><td>Prior P(Late)</td><td><input type="number" id="by-late" value="${d.late}" step="0.05" min="0.01" max="0.99"></td></tr>
+   <tr><td>P(Rain | Late)</td><td><input type="number" id="by-rainL" value="${d.rainL}" step="0.05" min="0" max="1"></td><td>P(Rain | OnTime)</td><td><input type="number" id="by-rainO" value="${d.rainO}" step="0.05" min="0" max="1"></td></tr>
+   <tr><td>P(Rush | Late)</td><td><input type="number" id="by-rushL" value="${d.rushL}" step="0.05" min="0" max="1"></td><td>P(Rush | OnTime)</td><td><input type="number" id="by-rushO" value="${d.rushO}" step="0.05" min="0" max="1"></td></tr></table>
+   <h4>Evidence observed now</h4><div class="row"><label>Rain <select id="by-rain"><option value="1">yes</option><option value="0">no</option><option value="">unknown</option></select></label><label>Rush hour <select id="by-rush"><option value="1">yes</option><option value="0">no</option><option value="">unknown</option></select></label></div>
+   <div id="by-big" style="margin-top:14px"></div></div>
+  <div class="card"><h3>Step-by-step calculation</h3><div id="by-steps" class="mono" style="white-space:pre-wrap;line-height:1.7"></div></div></div>
+  <div class="card"><h3>All 4 evidence combinations</h3><div id="by-all"></div></div>
+  <div class="card"><h3>Bonus: certainty factors (expert-system style uncertainty)</h3><div class="row"><label>CF(rain ⇒ late) <input type="number" id="cf1" value="0.6" step="0.1" min="-1" max="1"></label><label>CF(rush ⇒ late) <input type="number" id="cf2" value="0.5" step="0.1" min="-1" max="1"></label><span id="cf-out" class="mono"></span></div><p class="small muted">Two positive CFs combine as CF = CF1 + CF2 × (1 − CF1).</p></div>`;
+  const P = () => ({ late: +el('by-late').value, rainL: +el('by-rainL').value, rainO: +el('by-rainO').value, rushL: +el('by-rushL').value, rushO: +el('by-rushO').value });
+  function run() {
+    const p = P(), ev = {}; if (el('by-rain').value !== '') ev.rain = el('by-rain').value === '1'; if (el('by-rush').value !== '') ev.rush = el('by-rush').value === '1';
+    const b = C.bayesLate(p, ev); const f = v => (+v).toFixed(4);
+    const evs = [ev.rain !== undefined ? (ev.rain ? 'Rain' : '¬Rain') : null, ev.rush !== undefined ? (ev.rush ? 'Rush' : '¬Rush') : null].filter(Boolean);
+    const eTxt = evs.join(', ') || 'no evidence';
+    el('by-steps').textContent = `Evidence e = {${eTxt}}\n\n1) P(e | Late)   = ${b.partsL.map(f).join(' × ') || '1'} = ${f(b.partsL.reduce((a, c) => a * c, 1))}\n2) P(e | OnTime) = ${b.partsO.map(f).join(' × ') || '1'} = ${f(b.partsO.reduce((a, c) => a * c, 1))}\n3) P(e|Late)·P(Late)     = ${f(b.numL)}\n   P(e|OnTime)·P(OnTime) = ${f(b.numO)}\n4) P(e) = ${f(b.numL)} + ${f(b.numO)} = ${f(b.evid)}\n5) P(Late | e) = ${f(b.numL)} / ${f(b.evid)} = ${f(b.post)}  (${(b.post * 100).toFixed(1)}%)`;
+    el('by-big').innerHTML = `<div class="small muted">P(Late | ${eTxt})</div><div style="font-size:30px;font-weight:800;color:${b.post > 0.5 ? '#dc2626' : '#059669'}">${(b.post * 100).toFixed(1)}%</div><div class="bar"><div style="width:${b.post * 100}%"></div></div><div class="small muted" style="margin-top:4px">prior was ${(p.late * 100).toFixed(0)}%</div>`;
+    el('by-all').innerHTML = `<table><tr><th>Rain</th><th>Rush hour</th><th>P(Late | evidence)</th><th></th></tr>${[[1, 1], [1, 0], [0, 1], [0, 0]].map(([r, h]) => { const x = C.bayesLate(p, { rain: !!r, rush: !!h }).post; return `<tr><td>${r ? 'yes' : 'no'}</td><td>${h ? 'yes' : 'no'}</td><td><b>${(x * 100).toFixed(1)}%</b></td><td style="width:40%"><div class="bar"><div style="width:${x * 100}%"></div></div></td></tr>`; }).join('')}</table>`;
+    const c1 = +el('cf1').value, c2 = +el('cf2').value; el('cf-out').textContent = `→ combined CF(late) = ${C.cfCombine(c1, c2).toFixed(3)}`;
+  }
+  sec.querySelectorAll('input,select').forEach(i => i.oninput = run); run();
+};
+
+// ---------------- Fuzzy ----------------
+U.INIT.fuzzy = sec => {
+  sec.innerHTML = head('Fuzzy Logic: Traffic Delay Estimate', 'Humans say “traffic is <i>quite heavy</i>” instead of exact numbers. Fuzzy logic lets a value belong partly to several sets (e.g. 65% traffic is 25% medium and 25% high). Inputs: traffic density and time of day. Output: expected delay in minutes.', '<b>Mamdani inference</b>: (1) fuzzify inputs with membership functions, (2) each rule’s strength = min of its conditions, (3) clip the output set at that strength and combine with max, (4) <b>centroid defuzzification</b> = centre of gravity of the combined shape.') + `
+  <div class="card"><div class="row"><label>Traffic density: <b id="fz-tv"></b>%<br><input type="range" id="fz-t" min="0" max="100" value="70"></label><label>Time of day: <b id="fz-hv"></b><br><input type="range" id="fz-h" min="0" max="24" step="0.25" value="18"></label><div id="fz-big" style="margin-left:auto"></div></div></div>
+  <div class="grid g2"><div class="card"><h3>Input 1: Traffic density (%)</h3><div id="fz-p1"></div></div><div class="card"><h3>Input 2: Time of day (h)</h3><div id="fz-p2"></div><p class="small muted">normal = 1 − rush − night (so the three always add up to 1).</p></div></div>
+  <div class="grid g2"><div class="card"><h3>Output: Delay (min) — aggregated & centroid</h3><div id="fz-p3"></div></div><div class="card"><h3>Rules fired</h3><div id="fz-rules"></div></div></div>`;
+  const sample = (fn, a, b, st) => { const r = []; for (let x = a; x <= b + 1e-9; x += st) r.push([x, fn(x)]); return r; };
+  const col = { low: '#10b981', medium: '#f59e0b', high: '#dc2626', night: '#6366f1', normal: '#10b981', rush: '#dc2626', short: '#10b981', long: '#dc2626' };
+  function run() {
+    const t = +el('fz-t').value, hr = +el('fz-h').value; el('fz-tv').textContent = t; el('fz-hv').textContent = `${String(Math.floor(hr)).padStart(2, '0')}:${String(Math.round((hr % 1) * 60)).padStart(2, '0')}`;
+    const r = C.fuzzyDelay(t, hr);
+    el('fz-p1').innerHTML = lineChart({ series: Object.entries(C.FUZZY.traffic).map(([k, fn]) => ({ data: sample(fn, 0, 100, 1), color: col[k], label: `${k} (${r.mt[k].toFixed(2)})` })), yMin: 0, yMax: 1, xLabel: 'traffic %', yLabel: 'membership', vlines: [{ x: t, color: '#0f172a', label: t + '%' }], h: 200 });
+    el('fz-p2').innerHTML = lineChart({ series: ['night', 'normal', 'rush'].map(k => ({ data: sample(C.FUZZY.time[k], 0, 24, 0.1), color: col[k], label: `${k} (${r.mh[k].toFixed(2)})` })), yMin: 0, yMax: 1, xLabel: 'hour', yLabel: 'membership', vlines: [{ x: hr, color: '#0f172a', label: hr + 'h' }], h: 200 });
+    el('fz-p3').innerHTML = lineChart({ series: Object.entries(C.FUZZY.delay).map(([k, fn]) => ({ data: sample(fn, 0, 60, 0.5), color: col[k], label: `${k} (clip ${r.clip[k].toFixed(2)})`, dash: true, width: 1.5 })).concat([{ data: r.agg.filter((_, i) => i % 5 === 0), color: '#4f46e5', width: 2.5 }]), fills: [{ data: r.agg.filter((_, i) => i % 5 === 0), color: '#6366f1', opacity: 0.35 }], yMin: 0, yMax: 1, xLabel: 'delay (min)', yLabel: 'membership', vlines: [{ x: r.delay, color: '#dc2626', label: 'centroid ' + r.delay.toFixed(1) }], h: 220 });
+    el('fz-big').innerHTML = `<div class="kpi"><div class="v">${r.delay.toFixed(1)} min</div><div class="k">estimated extra delay</div></div>`;
+    el('fz-rules').innerHTML = `<table><tr><th>IF traffic is</th><th>AND time is</th><th>THEN delay is</th><th>strength = min(…)</th></tr>${r.fired.map(f => `<tr style="${f.strength > 0 ? 'background:#fef9c3' : 'color:#94a3b8'}"><td>${f.traffic} (${r.mt[f.traffic].toFixed(2)})</td><td>${f.time} (${r.mh[f.time].toFixed(2)})</td><td>${f.out}</td><td><b>${f.strength.toFixed(2)}</b></td></tr>`).join('')}</table><p class="small muted">Highlighted rules fired. Output clip per set = max strength of its rules (max aggregation).</p>`;
+  }
+  el('fz-t').oninput = run; el('fz-h').oninput = run; run();
+};
+})();
+
+(function () {
+'use strict';
+const C = window.Core, G = C.G, U = window.UI, { el, esc, head, fx, lineChart, mapSVG, areaOpts, SLOTS, zoneOf } = U;
+const WEATHER = ['clear', 'rain', 'storm'];
+
+// ---------------- ML ----------------
+let ML = null;
+function trainAll(o = {}) {
+  const data = C.genDataset(300, o.seed ?? 2026); const { train, test } = C.trainTestSplit(data, 0.8);
+  const t0 = performance.now(); const tree = C.buildTree(train, 0, o.depth ?? 4); const t1 = performance.now(); const nb = C.trainNB(train); const t2 = performance.now(); const nn = C.trainNN(train, { hidden: o.hidden ?? 8, epochs: o.epochs ?? 300, lr: o.lr ?? 0.1 }); const t3 = performance.now();
+  ML = { data, train, test, tree, nb, nn, times: [t1 - t0, t2 - t1, t3 - t2],
+    ev: { tree: C.evaluate(x => C.treeProb(tree, x), test), nb: C.evaluate(x => C.nbProb(nb, x), test), nn: C.evaluate(x => C.nnProb(nn, x), test) },
+    evTrain: { tree: C.evaluate(x => C.treeProb(tree, x), train), nb: C.evaluate(x => C.nbProb(nb, x), train), nn: C.evaluate(x => C.nnProb(nn, x), train) } };
+  return ML;
+}
+U.getML = () => ML || trainAll();
+U.INIT.ml = sec => {
+  sec.innerHTML = head('Machine Learning: Predict Late Deliveries', 'Three classifiers learn from past deliveries to predict <b>on time</b> vs <b>late</b>. Data: 300 <b>synthetic</b> rows generated with a fixed random seed (so results are repeatable). 80% train / 20% test.', '<b>Decision tree</b> (CART, Gini): asks yes/no questions like “traffic ≤ 55?”. <b>Naive Bayes</b>: multiplies per-feature probabilities (Gaussian for numbers, counts for categories). <b>Neural network</b>: 6 inputs → hidden layer (tanh) → 1 output (sigmoid), trained with backpropagation.') + `
+  <div class="card"><div class="row"><label>Tree max depth <input type="number" id="ml-depth" value="4" min="1" max="10"></label><label>NN hidden units <input type="number" id="ml-hid" value="8" min="1" max="32"></label><label>NN epochs <input type="number" id="ml-ep" value="300" min="1" max="2000"></label><label>Learning rate <input type="number" id="ml-lr" value="0.1" step="0.01" min="0.001" max="2"></label><label>Data seed <input type="number" id="ml-seed" value="2026"></label><button class="btn" id="ml-train">Train all 3</button></div></div>
+  <div class="card"><h3>Test-set results</h3><div id="ml-res"></div></div>
+  <div class="grid g2"><div class="card"><h3>Predict a new delivery</h3><div class="row"><label>Distance km <input type="number" id="pr-d" value="12" min="0" max="25" step="0.5"></label><label>Traffic % <input type="number" id="pr-t" value="70" min="0" max="100"></label></div>
+    <div class="row"><label>Weather <select id="pr-w">${WEATHER.map((w, i) => `<option value="${i}" ${i === 1 ? 'selected' : ''}>${w}</option>`).join('')}</select></label><label>Hour <input type="number" id="pr-h" value="18" min="0" max="23"></label><label>Priority <select id="pr-p"><option value="0">normal</option><option value="1">high</option></select></label><button class="btn" id="pr-go">Predict</button></div><div id="pr-out" style="margin-top:12px"></div></div>
+   <div class="card"><h3>Neural network training loss</h3><div id="ml-loss"></div></div></div>
+  <div class="grid g2"><div class="card"><h3>Learned decision tree</h3><pre id="ml-tree"></pre></div>
+   <div class="card"><h3>Synthetic dataset (first 15 of 300 rows)</h3><div id="ml-data"></div><p class="small muted">Generation rule (hidden from the models): score = 0.15·distance + 0.03·traffic + 0.8·weather + 1.2·rush − 0.8·priority + noise; late if score > 3.8. rush = 1 when hour is 7–10 or 16–20.</p></div></div>`;
+  function render() {
+    const m = ML; const cmH = e => `<div class="cm"><div class="hd"></div><div class="hd">pred late</div><div class="hd">pred on-time</div><div class="hd">actual late</div><div class="g">${e.cm.tp}</div><div class="r">${e.cm.fn}</div><div class="hd">actual on-time</div><div class="r">${e.cm.fp}</div><div class="g">${e.cm.tn}</div></div>`;
+    const names = { tree: 'Decision tree', nb: 'Naive Bayes', nn: 'Neural network' }; const best = Object.keys(m.ev).reduce((a, b) => m.ev[b].acc > m.ev[a].acc ? b : a);
+    el('ml-res').innerHTML = `<p class="small muted">Train ${m.train.length} rows, test ${m.test.length} rows, ${(m.data.filter(r => r.late).length / 3).toFixed(0)}% late overall.</p><div class="grid g3">${Object.keys(names).map(k => `<div class="card" style="margin:0;${k === best ? 'border-color:#10b981' : ''}"><h3>${names[k]} ${k === best ? '<span class="badge b-ok">best</span>' : ''}</h3><div class="row"><div class="kpi"><div class="v">${(m.ev[k].acc * 100).toFixed(1)}%</div><div class="k">test accuracy</div></div><div class="small">precision ${m.ev[k].prec.toFixed(2)}<br>recall ${m.ev[k].rec.toFixed(2)}<br>F1 ${m.ev[k].f1.toFixed(2)}<br><span class="muted">train acc ${(m.evTrain[k].acc * 100).toFixed(1)}%<br>${m.times[Object.keys(names).indexOf(k)].toFixed(0)} ms</span></div></div><h4>Confusion matrix</h4>${cmH(m.ev[k])}</div>`).join('')}</div>`;
+    el('ml-tree').textContent = C.treeText(m.tree);
+    el('ml-loss').innerHTML = lineChart({ series: [{ data: m.nn.loss.map((l, i) => [i + 1, l]), color: '#4f46e5', label: 'cross-entropy loss' }], xLabel: 'epoch', yLabel: 'loss', yMin: 0 });
+    el('ml-data').innerHTML = `<div class="tbl-wrap"><table><tr><th>#</th><th>distance</th><th>traffic</th><th>weather</th><th>hour</th><th>rush</th><th>priority</th><th>label</th></tr>${m.data.slice(0, 15).map((r, i) => `<tr><td>${i + 1}</td><td>${r.distance}</td><td>${r.traffic}</td><td>${WEATHER[r.weather]}</td><td>${r.hour}</td><td>${r.rush}</td><td>${r.priority ? 'high' : 'normal'}</td><td>${r.late ? '<span class="badge b-bad">late</span>' : '<span class="badge b-ok">on time</span>'}</td></tr>`).join('')}</table></div>`;
+    predict();
+  }
+  function predict() {
+    const h = +el('pr-h').value; const x = { distance: +el('pr-d').value, traffic: +el('pr-t').value, weather: +el('pr-w').value, hour: h, rush: C.isRush(h), priority: +el('pr-p').value };
+    const ps = [['Decision tree', C.treeProb(ML.tree, x)], ['Naive Bayes', C.nbProb(ML.nb, x)], ['Neural network', C.nnProb(ML.nn, x)]];
+    const votes = ps.filter(p => p[1] >= 0.5).length;
+    el('pr-out').innerHTML = `<table><tr><th>Model</th><th>P(late)</th><th>Prediction</th></tr>${ps.map(([n, p]) => `<tr><td>${n}</td><td>${(p * 100).toFixed(1)}%</td><td>${p >= 0.5 ? '<span class="badge b-bad">LATE</span>' : '<span class="badge b-ok">ON TIME</span>'}</td></tr>`).join('')}</table><p><b>Majority vote:</b> ${votes >= 2 ? '<span class="badge b-bad">LATE</span>' : '<span class="badge b-ok">ON TIME</span>'} <span class="small muted">(rush hour = ${x.rush ? 'yes' : 'no'})</span></p>`;
+  }
+  el('ml-train').onclick = () => { trainAll({ depth: +el('ml-depth').value, hidden: +el('ml-hid').value, epochs: +el('ml-ep').value, lr: +el('ml-lr').value, seed: +el('ml-seed').value }); render(); };
+  el('pr-go').onclick = predict; ['pr-d', 'pr-t', 'pr-w', 'pr-h', 'pr-p'].forEach(id => el(id).onchange = predict);
+  U.getML(); render();
+};
+
+// ---------------- Game ----------------
+U.INIT.game = sec => {
+  sec.innerHTML = head('Game Search: Rival Couriers', 'You (blue) and a rival AI courier (red) race on a 7×7 city grid to grab orders (numbers = order value). Players move one cell per turn (up/down/left/right). After 30 moves total, the higher score wins.', 'The AI uses <b>minimax</b>: it assumes you play your best and picks the move that maximises its worst-case outcome, looking several moves ahead. <b>Alpha-beta pruning</b> skips branches that cannot change the decision — same move, far fewer nodes.') + `
+  <div class="gamegrid"><div class="card"><div class="row"><label>AI search depth <select id="gm-depth">${[2, 3, 4, 5, 6, 7, 8].map(d => `<option ${d === 6 ? 'selected' : ''}>${d}</option>`).join('')}</select></label><label>Board seed <input type="number" id="gm-seed" value="5"></label><button class="btn" id="gm-new">New game</button></div>
+   <div class="row" style="margin-top:12px;align-items:flex-start;flex-wrap:nowrap;gap:16px"><div id="gm-board"></div>
+   <div class="side"><div id="gm-score"></div><div style="display:grid;grid-template-columns:repeat(3,44px);gap:4px;margin-top:12px"><span></span><button class="btn sm" data-mv="Up">↑</button><span></span><button class="btn sm" data-mv="Left">←</button><span></span><button class="btn sm" data-mv="Right">→</button><span></span><button class="btn sm" data-mv="Down">↓</button></div><p class="small muted">Use arrow keys, the buttons, or click a dashed cell.</p></div></div></div>
+  <div><div class="card"><h3>Last AI decision</h3><div id="gm-ai" class="muted">You move first.</div></div><div class="card"><h3>Pruning statistics (all AI moves so far)</h3><div id="gm-stats"></div></div></div></div>`;
+  let S, busy = false, log = [];
+  function newG() { S = C.newGame(+el('gm-seed').value); log = []; busy = false; el('gm-ai').innerHTML = '<span class="muted">You move first.</span>'; draw(); }
+  function draw() {
+    const moves = !C.gameOver(S) && S.turn === 'me' ? C.legalMoves(S, 'me').map(m => (S.me[0] + m[0]) + ',' + (S.me[1] + m[1])) : [];
+    let h = '<div class="board">'; for (let y = 0; y < C.GN; y++) for (let x = 0; x < C.GN; x++) { const k = x + ',' + y; const v = S.orders[k]; h += `<div class="cell ${v ? 'pkg' : ''} ${moves.includes(k) ? 'move' : ''}" data-c="${k}">${S.me[0] === x && S.me[1] === y ? '<div class="me">You</div>' : S.ai[0] === x && S.ai[1] === y ? '<div class="ai">AI</div>' : v ? `<span>${v}</span>` : ''}</div>`; }
+    el('gm-board').innerHTML = h + '</div>';
+    const over = C.gameOver(S);
+    el('gm-score').innerHTML = `<div class="kpi" style="margin-bottom:6px"><div class="v" style="color:#2563eb">${S.score.me}</div><div class="k">your score</div></div><div class="kpi"><div class="v" style="color:#dc2626">${S.score.ai}</div><div class="k">AI score</div></div><p class="small">Move ${S.ply} / ${S.maxPlies} · ${Object.keys(S.orders).length} orders left</p>${over ? `<p><b>${S.score.me > S.score.ai ? 'You win!' : S.score.me < S.score.ai ? 'AI wins.' : 'Draw.'}</b></p>` : `<p class="small">${S.turn === 'me' ? 'Your turn' : 'AI thinking…'}</p>`}`;
+    const tot = log.reduce((a, l) => ({ ab: a.ab + l.ab, mm: a.mm + l.mm }), { ab: 0, mm: 0 });
+    el('gm-stats').innerHTML = log.length ? `<table><tr><th>AI move #</th><th>Depth</th><th>Minimax nodes</th><th>α-β nodes</th><th>Saved</th><th>Same move?</th></tr>${log.slice(-8).map(l => `<tr><td>${l.n}</td><td>${l.d}</td><td>${l.mm.toLocaleString()}</td><td>${l.ab.toLocaleString()}</td><td>${(100 - l.ab / l.mm * 100).toFixed(0)}%</td><td>${l.same ? '✓' : '✗'}</td></tr>`).join('')}<tr><th>Total</th><th></th><th>${tot.mm.toLocaleString()}</th><th>${tot.ab.toLocaleString()}</th><th>${(100 - tot.ab / tot.mm * 100).toFixed(0)}%</th><th></th></tr></table>` : '<span class="muted">No AI moves yet.</span>';
+  }
+  function human(name) { if (busy || C.gameOver(S) || S.turn !== 'me') return; const m = C.legalMoves(S, 'me').find(d => d[2] === name); if (!m) return; S = C.applyMove(S, 'me', m); draw(); if (!C.gameOver(S)) { busy = true; setTimeout(aiMove, 250); } }
+  function aiMove() {
+    const d = +el('gm-depth').value; const ab = C.minimax(S, d, true), mm = C.minimax(S, d, false);
+    log.push({ n: log.length + 1, d, ab: ab.nodes, mm: mm.nodes, same: ab.move[2] === mm.move[2] || Math.abs(ab.value - mm.value) < 1e-9 });
+    el('gm-ai').innerHTML = `AI moved <b>${ab.move[2]}</b>. Minimax values of its options (higher = better for AI): ${ab.scores.map(s => `<span class="chip ${s.move === ab.move[2] ? 'on' : ''}">${s.move}: ${s.v}</span>`).join(' ')}<p class="small muted">α-β visited ${ab.nodes.toLocaleString()} nodes vs ${mm.nodes.toLocaleString()} without pruning (depth ${d}). Note: with pruning, non-chosen options show bounds, not exact values.</p>`;
+    S = C.applyMove(S, 'ai', ab.move); busy = false; draw();
+  }
+  sec.addEventListener('click', e => { const b = e.target.closest('[data-mv]'); if (b) human(b.dataset.mv); const c = e.target.closest('.cell.move'); if (c) { const [x, y] = c.dataset.c.split(',').map(Number); const dx = x - S.me[0], dy = y - S.me[1]; const m = C.DIRS.find(d => d[0] === dx && d[1] === dy); if (m) human(m[2]); } });
+  document.addEventListener('keydown', e => { if (!sec.classList.contains('active')) return; const k = { ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right' }[e.key]; if (k) { e.preventDefault(); human(k); } });
+  el('gm-new').onclick = newG; newG();
+};
+
+// ---------------- Dashboard: integrated agent run ----------------
+const TYPES = ['food', 'medicine', 'document', 'parcel', 'electronics'];
+const DASH_ORDERS = () => [
+  { id: 'o1', area: 'Gulshan 1', type: 'medicine', fragile: false, heavy: false, express: false, vip: false, w0: 0, w1: 1 },
+  { id: 'o2', area: 'Uttara', type: 'food', fragile: false, heavy: false, express: false, vip: false, w0: 0, w1: 2 },
+  { id: 'o3', area: 'Dhanmondi', type: 'document', fragile: false, heavy: false, express: false, vip: false, w0: 1, w1: 3 },
+  { id: 'o4', area: 'Old Dhaka', type: 'electronics', fragile: true, heavy: false, express: false, vip: false, w0: 1, w1: 2 },
+  { id: 'o5', area: 'Mirpur 10', type: 'parcel', fragile: false, heavy: true, express: false, vip: false, w0: 2, w1: 3 },
+  { id: 'o6', area: 'Bashundhara', type: 'food', fragile: false, heavy: false, express: true, vip: true, w0: 0, w1: 1 }
+];
+const DASH_RIDERS = [{ id: 'Rahim', capacity: 1, zones: ['North', 'Central'], vehicle: 'bike' }, { id: 'Karim', capacity: 1, zones: ['Central', 'South'], vehicle: 'car' }, { id: 'Sumi', capacity: 2, zones: ['North', 'South'], vehicle: 'bike' }, { id: 'Jamal', capacity: 1, zones: ['North', 'Central', 'South'], vehicle: 'car' }];
+U.INIT.home = sec => {
+  let orders = DASH_ORDERS();
+  sec.innerHTML = head('Agent Run: the whole system in one click', 'Enter today’s orders and current conditions (the agent’s <b>sensors</b>). The agent then runs every AI module in sequence and produces its <b>actions</b>: priorities, vehicles, the route, delay and lateness estimates, and rider time slots.') + `
+  <div class="pipeline" id="pipe">${[['1. Priority', 'Expert system'], ['2. Vehicle', 'First-order logic'], ['3. Route', 'TSP (GA/brute) + A*'], ['4. Delay', 'Fuzzy logic'], ['5. Late risk', 'Bayes + Neural net'], ['6. Rider slot', 'CSP'], ['7. Utility', 'Summary']].map(([a, b]) => `<div class="pipe"><b>${a}</b><span class="muted">${b}</span></div>`).join('')}</div>
+  <div class="card"><h3>Sensors: today’s conditions</h3><div class="row"><label>Depot <select id="d-depot">${areaOpts('Karwan Bazar')}</select></label><label>Traffic: <b id="d-tv">55</b>% <input type="range" id="d-traffic" min="0" max="100" value="55"></label><label>Start hour: <b id="d-hv">11</b>:00 <input type="range" id="d-hour" min="0" max="23" value="11"></label><label class="inline"><input type="checkbox" id="d-rain" checked> Raining</label></div></div>
+  <div class="card"><h3>Orders</h3><div class="tbl-wrap" id="d-orders"></div><div class="row"><button class="btn sm ghost" id="d-add">+ add order</button><button class="btn sm ghost" id="d-reset">reset sample orders</button><span style="flex:1"></span><button class="btn" id="d-run">▶ Run agent</button></div></div>
+  <div id="d-out"></div>`;
+  const slotOpt = v => SLOTS.map((s, i) => `<option value="${i}" ${i === v ? 'selected' : ''}>${s}</option>`).join('');
+  function drawOrders() {
+    el('d-orders').innerHTML = `<table><tr><th>ID</th><th>Destination</th><th>Type</th><th>Fragile</th><th>Heavy</th><th>Express</th><th>VIP</th><th>Window from</th><th>to</th><th></th></tr>${orders.map((o, i) => `<tr><td><input type="text" data-i="${i}" data-f="id" value="${esc(o.id)}" style="width:50px"></td><td><select data-i="${i}" data-f="area">${areaOpts(o.area)}</select></td><td><select data-i="${i}" data-f="type">${TYPES.map(t => `<option ${t === o.type ? 'selected' : ''}>${t}</option>`).join('')}</select></td>${['fragile', 'heavy', 'express', 'vip'].map(f => `<td><input type="checkbox" data-i="${i}" data-f="${f}" ${o[f] ? 'checked' : ''}></td>`).join('')}<td><select data-i="${i}" data-f="w0">${slotOpt(o.w0)}</select></td><td><select data-i="${i}" data-f="w1">${slotOpt(o.w1)}</select></td><td><button class="btn sm red" data-del="${i}">×</button></td></tr>`).join('')}</table>`;
+  }
+  el('d-orders').addEventListener('change', e => { const t = e.target, o = orders[+t.dataset.i]; if (!o) return; const f = t.dataset.f; if (t.type === 'checkbox') o[f] = t.checked; else if (f === 'w0' || f === 'w1') { o[f] = +t.value; if (o.w0 > o.w1) { o.w1 = o.w0; drawOrders(); } } else o[f] = f === 'id' ? (t.value.trim().replace(/[^a-z0-9_]/gi, '').toLowerCase() || o.id) : t.value; });
+  el('d-orders').addEventListener('click', e => { const d = e.target.dataset.del; if (d !== undefined) { orders.splice(+d, 1); drawOrders(); } });
+  el('d-add').onclick = () => { orders.push({ id: 'o' + (orders.length + 1), area: 'Banani', type: 'parcel', fragile: false, heavy: false, express: false, vip: false, w0: 0, w1: 3 }); drawOrders(); };
+  el('d-reset').onclick = () => { orders = DASH_ORDERS(); drawOrders(); run(); };
+  el('d-traffic').oninput = () => el('d-tv').textContent = el('d-traffic').value; el('d-hour').oninput = () => el('d-hv').textContent = el('d-hour').value;
+  function run() {
+    const out = el('d-out'); const depot = el('d-depot').value, traffic = +el('d-traffic').value, hour = +el('d-hour').value, rain = el('d-rain').checked, rush = C.isRush(hour);
+    if (!orders.length) { out.innerHTML = '<div class="card bad">Add at least one order.</div>'; return; }
+    const ids = orders.map(o => o.id); if (new Set(ids).size !== ids.length) { out.innerHTML = '<div class="card bad">Order IDs must be unique.</div>'; return; }
+    const D = C.dijkstra(depot).dist; const R = orders.map(o => ({ o, distDepot: C.r1(D[o.area]) }));
+    // 1. Expert system
+    R.forEach(r => { const wm = { type: r.o.type, distance: r.distDepot }; ['express', 'vip', 'fragile'].forEach(f => { if (r.o[f]) wm[f] = true; }); r.es = C.forwardChain(wm); r.priority = r.es.priority; });
+    // 2. Logic
+    const facts = R.map(r => [`order(${r.o.id}).`, r.o.fragile ? `fragile(${r.o.id}).` : '', r.o.heavy ? `heavy(${r.o.id}).` : '', r.distDepot > 8 ? `far(${r.o.id}).` : '', r.o.type === 'food' ? `perishable(${r.o.id}).` : ''].filter(Boolean).join(' ')).join('\n');
+    const kbText = U.KB_RULES + '\n% facts generated from the order table (far = more than 8 km from depot)\n' + facts; const kb = C.parseKB(kbText).clauses;
+    R.forEach(r => { const p = C.prove(kb, `needsCar(${r.o.id})`); r.vehicle = p.yes ? 'car' : 'bike'; r.proof = p.trace; r.cold = C.prove(kb, `needsColdBox(${r.o.id})`).yes; });
+    // 3. Route
+    const stops = [...new Set(R.map(r => r.o.area).filter(a => a !== depot))]; let route = null;
+    if (stops.length) { const pts = [depot, ...stops], M = C.distMatrix(pts); const nn = C.tspNN(M); const method = stops.length <= 8 ? 'brute force (optimal)' : 'genetic algorithm'; const best = stops.length <= 8 ? C.tspBrute(M) : C.tspGA(M, { pop: 80, gens: 250 });
+      const seq = [0, ...best.order, 0]; const legs = []; let cum = 0; const arrive = { [depot]: 0 };
+      for (let i = 0; i + 1 < seq.length; i++) { const a = pts[seq[i]], b = pts[seq[i + 1]]; const s = C.search('astar', a, b); legs.push({ a, b, km: s.cost, expanded: s.expanded, path: s.path }); cum += s.cost; if (i + 1 < seq.length - 1) arrive[b] = C.r1(cum); }
+      route = { pts, best, nn, method, legs, total: C.r1(cum), arrive, full: legs.reduce((f, l) => f.concat(f.length ? l.path.slice(1) : l.path), []) }; }
+    // 4. Fuzzy
+    const fz = C.fuzzyDelay(traffic, hour);
+    // 5. Bayes + NN
+    const bay = C.bayesLate(U.BAYES_DEFAULT, { rain, rush: !!rush }).post; const ml = U.getML();
+    R.forEach(r => { const km = route ? (route.arrive[r.o.area] ?? 0) : 0; r.km = km; r.eta = Math.round(km / 20 * 60 + (route && route.total ? fz.delay * km / route.total : 0)); r.pBayes = bay;
+      r.pNN = C.nnProb(ml.nn, { distance: Math.min(20, km), traffic, weather: rain ? 1 : 0, hour, rush, priority: C.PRIORITY_RANK[r.priority] >= 3 ? 1 : 0 }); r.pLate = (r.pBayes + r.pNN) / 2; });
+    // 6. CSP
+    const cspOrders = R.map(r => ({ id: r.o.id, window: [r.o.w0, r.o.w1], zone: zoneOf(r.o.area), vehicle: r.vehicle === 'car' ? 'car' : 'any' }));
+    const csp = C.solveCSP({ orders: cspOrders, riders: DASH_RIDERS, slots: SLOTS });
+    // 7. Utility
+    const W = { URGENT: 4, HIGH: 3, NORMAL: 2, LOW: 1 }; const util = R.reduce((s, r) => s + W[r.priority] * (1 - r.pLate), 0) - 0.5 * (route ? route.total : 0);
+    const nums = {}; if (route) route.best.order.forEach((ix, i) => nums[route.pts[ix]] = i + 1);
+    document.querySelectorAll('#pipe .pipe').forEach(p => p.classList.add('done'));
+    const sorted = R.slice().sort((a, b) => C.PRIORITY_RANK[b.priority] - C.PRIORITY_RANK[a.priority]);
+    out.innerHTML = `<div class="grid g4"><div class="kpi"><div class="v">${route ? route.total : 0} km</div><div class="k">total route (${route ? route.method : '—'})</div></div><div class="kpi"><div class="v">${fz.delay.toFixed(1)} min</div><div class="k">fuzzy traffic delay (whole trip)</div></div><div class="kpi"><div class="v">${(bay * 100).toFixed(0)}%</div><div class="k">Bayes P(late | ${rain ? 'rain' : 'no rain'}, ${rush ? 'rush' : 'no rush'})</div></div><div class="kpi"><div class="v">${util.toFixed(2)}</div><div class="k">agent utility score</div></div></div>
+    <div class="split" style="margin-top:16px"><div class="card"><h3>Planned route</h3>${mapSVG({ tour: route ? route.full : null, stops, depot, stopNums: nums })}<p class="small muted">${route ? route.legs.map(l => `${esc(l.a)} → ${esc(l.b)}: ${l.km} km (A* expanded ${l.expanded})`).join('<br>') : ''}</p>${route ? `<p class="small">Nearest-neighbour alternative: ${route.nn.cost} km. Chosen: ${route.best.cost} km.</p>` : ''}</div>
+    <div><div class="card"><h3>Agent decisions (actions)</h3><div class="tbl-wrap" style="max-height:none"><table><tr><th>Order</th><th>Destination</th><th>Priority</th><th>Vehicle</th><th>Stop #</th><th>ETA</th><th>P(late) Bayes / NN</th><th>Rider @ slot</th></tr>${sorted.map(r => { const a = csp.ok ? csp.assignment[r.o.id] : null; return `<tr><td><b>${esc(r.o.id)}</b><div class="small muted">${r.o.type}</div></td><td>${esc(r.o.area)}<div class="small muted">${r.distDepot} km from depot · ${zoneOf(r.o.area)}</div></td><td><span class="badge b-${r.priority}">${r.priority}</span></td><td><span class="badge b-${r.vehicle}">${r.vehicle}</span>${r.cold ? '<div class="small muted">+ cold box</div>' : ''}</td><td>${nums[r.o.area] ?? '0 (depot)'}</td><td>${r.eta} min</td><td>${(r.pBayes * 100).toFixed(0)}% / ${(r.pNN * 100).toFixed(0)}% ${r.pLate > 0.5 ? '<span class="badge b-bad">risk</span>' : ''}</td><td>${a ? esc(C.fmtVal(a, SLOTS)) : '<span class="bad">unassigned</span>'}</td></tr>`; }).join('')}</table></div>
+     ${csp.ok ? `<p class="small ok">CSP solved: every order has a rider and slot inside its window (${csp.stats.backtracks} backtracks).</p>` : `<p class="small bad">CSP: no valid rider/slot assignment exists for these orders (${csp.emptyAtStart.length ? 'impossible for: ' + csp.emptyAtStart.join(', ') : 'capacity conflict'}). Widen windows or add riders.</p>`}
+     <p class="small muted">ETA = route km ÷ 20 km/h + fuzzy delay share. Riders: ${DASH_RIDERS.map(r => `${r.id} (${r.vehicle}, cap ${r.capacity}, ${r.zones.join('/')})`).join('; ')}.</p></div>
+    <div class="card"><h3>Why? (explanations)</h3>${sorted.map(r => `<details><summary>${esc(r.o.id)} — ${r.priority}, ${r.vehicle}</summary><div class="small" style="margin:6px 0 10px"><b>Expert system fired:</b> ${r.es.trace.map(t => t.chosen + ' (' + esc(t.name) + ')').join(' → ')}<br><b>Logic proof for needsCar(${esc(r.o.id)}):</b><pre style="max-height:160px;margin-top:4px">${esc(r.proof.slice(0, 40).join('\n'))}</pre></div></details>`).join('')}
+     <details><summary>Fuzzy rules fired</summary><div class="small">${fz.fired.filter(f => f.strength > 0).map(f => `IF traffic ${f.traffic} AND time ${f.time} THEN delay ${f.out} (strength ${f.strength.toFixed(2)})`).join('<br>')}</div></details>
+     <details><summary>Utility formula</summary><div class="small">U = Σ weight(priority) × (1 − P(late)) − 0.5 × total km, with weights URGENT 4, HIGH 3, NORMAL 2, LOW 1. P(late) = average of Bayes and neural-network estimates.</div></details></div></div></div>`;
+  }
+  el('d-run').onclick = run; drawOrders(); run();
+};
+})();
+
+UI.boot();</script></body></html>

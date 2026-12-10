@@ -1,0 +1,35 @@
+from,to,km,source
+Uttara,Airport,8.5,osrm_2026-12-10
+Airport,Bashundhara,9.4,osrm_2026-12-10
+Airport,Banani,7.0,osrm_2026-12-10
+Airport,Mirpur 10,9.9,osrm_2026-12-10
+Mirpur 10,Banani,6.4,osrm_2026-12-10
+Mirpur 10,Mohammadpur,6.8,osrm_2026-12-10
+Mirpur 10,Farmgate,6.1,osrm_2026-12-10
+Bashundhara,Gulshan 2,4.1,osrm_2026-12-10
+Bashundhara,Badda,4.8,osrm_2026-12-10
+Gulshan 2,Gulshan 1,2.0,osrm_2026-12-10
+Gulshan 2,Banani,1.2,osrm_2026-12-10
+Gulshan 1,Badda,1.2,osrm_2026-12-10
+Gulshan 1,Mohakhali,3.4,osrm_2026-12-10
+Banani,Mohakhali,4.6,osrm_2026-12-10
+Mohakhali,Tejgaon,6.5,osrm_2026-12-10
+Tejgaon,Farmgate,3.6,osrm_2026-12-10
+Tejgaon,Karwan Bazar,2.7,osrm_2026-12-10
+Tejgaon,Malibagh,3.9,osrm_2026-12-10
+Badda,Rampura,2.5,osrm_2026-12-10
+Rampura,Malibagh,2.8,osrm_2026-12-10
+Rampura,Khilgaon,3.8,osrm_2026-12-10
+Farmgate,Karwan Bazar,2.3,osrm_2026-12-10
+Farmgate,Mohammadpur,4.5,osrm_2026-12-10
+Mohammadpur,Dhanmondi,3.5,osrm_2026-12-10
+Dhanmondi,Karwan Bazar,3.4,osrm_2026-12-10
+Dhanmondi,Shahbag,4.2,osrm_2026-12-10
+Karwan Bazar,Shahbag,1.7,osrm_2026-12-10
+Shahbag,Motijheel,3.6,osrm_2026-12-10
+Shahbag,Old Dhaka,4.6,osrm_2026-12-10
+Malibagh,Khilgaon,2.0,osrm_2026-12-10
+Malibagh,Motijheel,2.2,osrm_2026-12-10
+Khilgaon,Motijheel,2.7,osrm_2026-12-10
+Motijheel,Old Dhaka,4.5,osrm_2026-12-10
+Dhanmondi,Old Dhaka,6.9,osrm_2026-12-10

@@ -1,0 +1,5 @@
+rider_id,vehicle,capacity_per_slot,zones,max_items,shift_start,shift_end
+Rahim,bike,1,North;Central,8,8,18
+Karim,car,1,Central;South,8,8,18
+Sumi,bike,2,North;South,8,8,18
+Jamal,car,1,North;Central;South,8,8,20

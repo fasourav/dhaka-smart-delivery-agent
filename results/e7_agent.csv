@@ -1,0 +1,4 @@
+scenario,orders,km,method,fuzzy_delay_min,mean_p_late_bayes,csp_solved,utility
+dashboard,6,96.7,one tour per rider,22.35,0.3552631578947369,True,-38.26349479813108
+clear_afternoon,6,96.7,one tour per rider,6.31,0.0841121495327103,True,-33.98939752491242
+twelve_stops,12,138.7,one tour per rider,22.35,0.3552631578947369,True,-63.53109515818373

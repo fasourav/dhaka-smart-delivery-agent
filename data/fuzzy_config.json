@@ -1,0 +1,28 @@
+{
+  "traffic": {
+    "low": {"shape": "trap", "params": [0, 0, 20, 40]},
+    "medium": {"shape": "tri", "params": [30, 50, 70]},
+    "high": {"shape": "trap", "params": [60, 80, 100, 100]}
+  },
+  "hour": {
+    "rush": {"shape": "max_tri", "params": [[7, 9, 11], [16, 18.5, 21]]},
+    "night": {"shape": "max_trap", "params": [[0, 0, 5, 7], [21, 23, 24, 24]]},
+    "normal": {"shape": "complement", "of": ["rush", "night"]}
+  },
+  "delay": {
+    "short": {"shape": "trap", "params": [0, 0, 5, 15]},
+    "medium": {"shape": "tri", "params": [10, 22, 35]},
+    "long": {"shape": "trap", "params": [30, 45, 60, 60]}
+  },
+  "rules": [
+    ["low", "night", "short"],
+    ["low", "normal", "short"],
+    ["low", "rush", "medium"],
+    ["medium", "night", "short"],
+    ["medium", "normal", "medium"],
+    ["medium", "rush", "long"],
+    ["high", "night", "medium"],
+    ["high", "normal", "long"],
+    ["high", "rush", "long"]
+  ]
+}

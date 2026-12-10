@@ -1,0 +1,2 @@
+# Trained classifiers are written here by modules/ml/predict.py (late_classifiers.joblib).
+# The file is gitignored because train_and_save() rebuilds it from data/deliveries.csv.

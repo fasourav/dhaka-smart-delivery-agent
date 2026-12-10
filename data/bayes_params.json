@@ -1,0 +1,7 @@
+{
+  "late": 0.30,
+  "rain_given_late": 0.60,
+  "rain_given_ontime": 0.20,
+  "rush_given_late": 0.70,
+  "rush_given_ontime": 0.30
+}

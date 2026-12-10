@@ -1,0 +1,61 @@
+start,goal,algorithm,km,expanded,ms
+Mohammadpur,Bashundhara,BFS,26.1,14,0.098
+Mohammadpur,Bashundhara,DFS,37.5,9,0.058
+Mohammadpur,Bashundhara,UCS,18.5,19,0.091
+Mohammadpur,Bashundhara,IDS,26.1,17,0.093
+Mohammadpur,Bashundhara,Greedy,18.5,5,0.064
+Mohammadpur,Bashundhara,A*,18.5,10,0.069
+Old Dhaka,Uttara,BFS,35.6,19,0.08
+Old Dhaka,Uttara,DFS,37.1,19,0.097
+Old Dhaka,Uttara,UCS,31.9,20,0.079
+Old Dhaka,Uttara,IDS,35.6,73,1.071
+Old Dhaka,Uttara,Greedy,35.6,6,0.061
+Old Dhaka,Uttara,A*,31.9,20,0.123
+Uttara,Motijheel,BFS,32.7,20,0.081
+Uttara,Motijheel,DFS,57.4,16,0.066
+Uttara,Motijheel,UCS,27.4,17,0.069
+Uttara,Motijheel,IDS,32.7,77,0.329
+Uttara,Motijheel,Greedy,32.7,7,0.058
+Uttara,Motijheel,A*,27.4,11,0.067
+Mirpur 10,Khilgaon,BFS,15.6,20,0.092
+Mirpur 10,Khilgaon,DFS,61.5,16,0.083
+Mirpur 10,Khilgaon,UCS,15.6,19,0.088
+Mirpur 10,Khilgaon,IDS,15.6,52,0.262
+Mirpur 10,Khilgaon,Greedy,16.4,6,0.053
+Mirpur 10,Khilgaon,A*,15.6,14,0.105
+Dhanmondi,Bashundhara,BFS,29.6,17,0.075
+Dhanmondi,Bashundhara,DFS,34.0,8,0.041
+Dhanmondi,Bashundhara,UCS,20.1,18,0.085
+Dhanmondi,Bashundhara,IDS,29.6,42,0.175
+Dhanmondi,Bashundhara,Greedy,22.5,7,0.059
+Dhanmondi,Bashundhara,A*,20.1,17,0.104
+Airport,Old Dhaka,BFS,27.1,19,0.082
+Airport,Old Dhaka,DFS,44.4,14,0.063
+Airport,Old Dhaka,UCS,23.4,20,0.078
+Airport,Old Dhaka,IDS,27.1,48,0.261
+Airport,Old Dhaka,Greedy,28.7,7,0.066
+Airport,Old Dhaka,A*,23.4,16,0.106
+Banani,Shahbag,BFS,16.5,17,0.067
+Banani,Shahbag,DFS,56.6,19,0.082
+Banani,Shahbag,UCS,15.5,18,0.076
+Banani,Shahbag,IDS,16.5,44,0.155
+Banani,Shahbag,Greedy,15.5,5,0.045
+Banani,Shahbag,A*,15.5,15,0.1
+Gulshan 2,Mohammadpur,BFS,14.4,11,0.046
+Gulshan 2,Mohammadpur,DFS,46.3,12,0.055
+Gulshan 2,Mohammadpur,UCS,14.4,16,0.069
+Gulshan 2,Mohammadpur,IDS,14.4,10,0.044
+Gulshan 2,Mohammadpur,Greedy,20.4,6,0.046
+Gulshan 2,Mohammadpur,A*,14.4,10,0.066
+Badda,Dhanmondi,BFS,34.4,20,0.081
+Badda,Dhanmondi,DFS,43.6,11,0.049
+Badda,Dhanmondi,UCS,15.3,18,0.08
+Badda,Dhanmondi,IDS,34.4,51,0.279
+Badda,Dhanmondi,Greedy,15.3,7,0.06
+Badda,Dhanmondi,A*,15.3,15,0.106
+Farmgate,Malibagh,BFS,7.5,10,0.048
+Farmgate,Malibagh,DFS,58.0,14,0.063
+Farmgate,Malibagh,UCS,7.5,8,0.037
+Farmgate,Malibagh,IDS,7.5,7,0.035
+Farmgate,Malibagh,Greedy,9.8,5,0.041
+Farmgate,Malibagh,A*,7.5,5,0.036
