@@ -41,7 +41,7 @@ A plain-English walkthrough of each algorithm, with the project's own numbers, i
 
 ## Tech stack
 
-- Python 3.11 or 3.12
+- Python 3.12+ (tested on 3.12–3.14)
 - Streamlit for the app
 - NetworkX, NumPy, pandas, Matplotlib, scikit-learn, scikit-fuzzy, PyYAML, joblib
 - Optional: SWI-Prolog 9 and pyswip
@@ -54,6 +54,7 @@ Algorithms live in `modules/` and do not import Streamlit. The pages in `app/` o
 ```text
 dhaka-smart-delivery-agent/
 ├── README.md
+├── start_demo.bat              Windows one-click launcher
 ├── requirements.txt
 ├── config.yaml                 utility weights, speed, seeds
 ├── agent/                      controller, shared data types, utility U
@@ -71,6 +72,7 @@ dhaka-smart-delivery-agent/
 │   └── viz/                    charts
 ├── app/                        Streamlit home page and pages/
 ├── data/                       areas, roads, orders, riders, rules, deliveries
+├── scripts/launch_demo.py      starts Streamlit and the app window
 ├── experiments/run_all.py      experiments E1–E8
 ├── results/                    CSV tables from the experiments
 ├── tests/                      the project's test cases
@@ -84,12 +86,18 @@ dhaka-smart-delivery-agent/
 
 ## Setup and run
 
-### Windows
+### One-Click Launch (Windows)
+
+Double-click `start_demo.bat` in this folder. The first run finds Python 3.12 or newer, creates `.venv`, and installs `requirements.txt`. Later runs skip that setup and start quickly. The launcher opens the Streamlit app in its own Microsoft Edge or Google Chrome window. Click **X** on that window to shut Streamlit down and leave the virtual environment.
+
+If Python 3.12+ is missing, the window stays open with a short message so you can install it from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**.
+
+### Windows (manual)
 
 Open PowerShell in this folder (the one that contains `app` and `requirements.txt`).
 
 ```powershell
-py -3.11 -m venv .venv
+py -3 -m venv .venv
 .venv\Scripts\activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
@@ -97,7 +105,7 @@ python -m pytest -q
 python -m streamlit run app/Home.py
 ```
 
-If `py -3.11` is not found, install Python 3.11 or 3.12 from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**. Then use `python -m venv .venv` instead of `py -3.11 -m venv .venv`.
+If `py -3` is not found, install Python 3.12, 3.13, or 3.14 from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**. Then use `python -m venv .venv` instead of `py -3 -m venv .venv`.
 
 The browser opens at `http://localhost:8501` on **Agent Run**, the home page. In the left sidebar, the module pages are grouped under **How it works**. Each page has **Load demo example**. The top-right menu has Settings → Theme for light and dark. Stop the app with Ctrl+C.
 

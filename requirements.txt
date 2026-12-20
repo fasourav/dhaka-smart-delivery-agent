@@ -6,7 +6,7 @@ numpy==2.5.5
 scikit-learn==1.10.0
 scikit-fuzzy==0.5.0
 pyswip==0.3.3
-PyYAML==6.0.1
+PyYAML==6.0.5
 joblib==1.6.0
 folium==1.0.0
 streamlit-folium==0.28.1
