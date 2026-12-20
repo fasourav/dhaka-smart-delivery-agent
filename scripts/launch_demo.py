@@ -123,8 +123,8 @@ def _windows_browser_paths() -> list[Path]:
         os.environ.get("LOCALAPPDATA", ""),
     ]
     relatives = [
-        Path("Microsoft") / "Edge" / "Application" / "msedge.exe",
         Path("Google") / "Chrome" / "Application" / "chrome.exe",
+        Path("Microsoft") / "Edge" / "Application" / "msedge.exe",
     ]
     paths: list[Path] = []
     for relative in relatives:
@@ -149,7 +149,7 @@ def _path_candidate(name: str) -> Path | None:
 
 
 def find_browser() -> Path | None:
-    """Return Edge if installed, otherwise Chrome, otherwise None."""
+    """Return Chrome if installed, otherwise Edge, otherwise None."""
     seen: set[Path] = set()
     for candidate in _windows_browser_paths():
         resolved = candidate
@@ -158,7 +158,7 @@ def find_browser() -> Path | None:
         seen.add(resolved)
         if resolved.is_file():
             return resolved
-    for name in ("msedge.exe", "msedge", "chrome.exe", "chrome"):
+    for name in ("chrome.exe", "chrome", "msedge.exe", "msedge"):
         found = _path_candidate(name)
         if found is not None and found.is_file():
             return found
@@ -368,7 +368,7 @@ def main() -> int:
     browser = find_browser()
     try:
         if browser is None:
-            print("Microsoft Edge and Google Chrome were not found.")
+            print("Google Chrome and Microsoft Edge were not found.")
             webbrowser.open(url)
             wait_for_manual_stop(_streamlit_proc)
             return 0

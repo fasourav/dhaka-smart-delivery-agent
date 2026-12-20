@@ -89,7 +89,7 @@ dhaka-smart-delivery-agent/
 
 ### One-Click Launch (Windows)
 
-Double-click `start_demo.bat` in this folder. The first run finds Python 3.12 or newer, creates `.venv`, and installs `requirements.txt`. Later runs skip that setup and start quickly. The launcher opens the Streamlit app in its own Microsoft Edge or Google Chrome window. Click **X** on that window to shut Streamlit down and leave the virtual environment.
+Double-click `start_demo.bat` in this folder. The first run finds Python 3.12 or newer, creates `.venv`, and installs `requirements.txt`. Later runs skip that setup and start quickly. The launcher opens the Streamlit app in its own Google Chrome window, or Microsoft Edge if Chrome is not installed. If neither browser is found, it opens the default browser. Click **X** on that window to shut Streamlit down and leave the virtual environment.
 
 If Python 3.12+ is missing, the window stays open with a short message so you can install it from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**.
 

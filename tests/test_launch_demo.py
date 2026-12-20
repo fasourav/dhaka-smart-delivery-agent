@@ -118,7 +118,7 @@ def test_streamlit_command_uses_module_and_headless_flags():
 
 
 def test_browser_command_opens_a_dedicated_app_window(tmp_path: Path):
-    exe = tmp_path / "msedge.exe"
+    exe = tmp_path / "chrome.exe"
     profile = tmp_path / "profile"
     command = launch_demo.browser_command(exe, "http://127.0.0.1:8501", profile)
     assert command[0] == str(exe)
@@ -128,7 +128,20 @@ def test_browser_command_opens_a_dedicated_app_window(tmp_path: Path):
     assert "--no-default-browser-check" in command
 
 
-def test_find_browser_prefers_edge_in_program_files(
+def test_windows_browser_paths_list_chrome_before_edge(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("ProgramFiles", r"C:\Program Files")
+    monkeypatch.setenv("ProgramFiles(x86)", r"C:\Program Files (x86)")
+    monkeypatch.setenv("LOCALAPPDATA", r"C:\Users\demo\AppData\Local")
+
+    paths = launch_demo._windows_browser_paths()
+    chrome_indexes = [i for i, path in enumerate(paths) if path.name == "chrome.exe"]
+    edge_indexes = [i for i, path in enumerate(paths) if path.name == "msedge.exe"]
+    assert chrome_indexes
+    assert edge_indexes
+    assert max(chrome_indexes) < min(edge_indexes)
+
+
+def test_find_browser_prefers_chrome_in_program_files(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
     program_files = tmp_path / "Program Files"
@@ -145,12 +158,33 @@ def test_find_browser_prefers_edge_in_program_files(
     monkeypatch.setenv("PATH", "")
 
     found = launch_demo.find_browser()
+    assert found == chrome
+
+
+def test_find_browser_falls_back_to_edge_when_chrome_is_missing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    program_files = tmp_path / "Program Files"
+    edge = program_files / "Microsoft" / "Edge" / "Application" / "msedge.exe"
+    edge.parent.mkdir(parents=True)
+    edge.write_text("", encoding="utf-8")
+
+    monkeypatch.setenv("ProgramFiles", str(program_files))
+    monkeypatch.setenv("ProgramFiles(x86)", str(tmp_path / "missing-x86"))
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "missing-local"))
+    monkeypatch.setenv("PATH", "")
+
+    found = launch_demo.find_browser()
     assert found == edge
 
 
-def test_find_browser_falls_back_to_chrome_on_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+def test_find_browser_prefers_chrome_on_path_over_edge(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
     chrome = tmp_path / "chrome.exe"
+    edge = tmp_path / "msedge.exe"
     chrome.write_text("", encoding="utf-8")
+    edge.write_text("", encoding="utf-8")
     monkeypatch.setenv("ProgramFiles", str(tmp_path / "no-pf"))
     monkeypatch.setenv("ProgramFiles(x86)", str(tmp_path / "no-x86"))
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "no-local"))
@@ -158,6 +192,18 @@ def test_find_browser_falls_back_to_chrome_on_path(tmp_path: Path, monkeypatch: 
 
     found = launch_demo.find_browser()
     assert found == chrome
+
+
+def test_find_browser_falls_back_to_edge_on_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    edge = tmp_path / "msedge.exe"
+    edge.write_text("", encoding="utf-8")
+    monkeypatch.setenv("ProgramFiles", str(tmp_path / "no-pf"))
+    monkeypatch.setenv("ProgramFiles(x86)", str(tmp_path / "no-x86"))
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "no-local"))
+    monkeypatch.setenv("PATH", str(tmp_path))
+
+    found = launch_demo.find_browser()
+    assert found == edge
 
 
 def test_find_browser_returns_none_when_neither_browser_exists(
