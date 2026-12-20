@@ -11,8 +11,31 @@ import streamlit as st
 from agent.controller import DeliveryAgent
 from agent.models import Conditions
 from app.common import boot, config, graph, orders, orders_frame, riders, show_figure, slots
+from app.live_controls import (
+    bump_live_rev,
+    ensure_live_state,
+    render_live_controls,
+    reset_live_state,
+)
 from app.widgets import style_orders, think_player, why_title
 from modules.export.sheets import plan_csv, rider_sheet_pdf
+from modules.live.state import (
+    DEMO_DEPOT,
+    DEMO_HOUR,
+    DEMO_RAIN,
+    DEMO_TRAFFIC,
+    active_riders,
+    blocked_key,
+    clone_orders,
+    graph_with_blocked_roads,
+    list_road_labels,
+    orders_from_key,
+    orders_key,
+    riders_from_key,
+    riders_key,
+    road_label,
+    split_reachable_orders,
+)
 from modules.plan.summary import what_if
 from modules.search.informed import astar
 from modules.search.playback import search_frames, tour_frames
@@ -21,20 +44,59 @@ from modules.viz.real_map import area_briefs, dhaka_map
 
 PAGES = Path(__file__).resolve().parent / "pages"
 # The what-if panel measures every slider move against this fixed demo day.
-BASELINE = (55, 11, True, "Karwan Bazar")
+BASELINE = (DEMO_TRAFFIC, DEMO_HOUR, DEMO_RAIN, DEMO_DEPOT)
 
 
 @st.cache_data(show_spinner=False)
-def cached_plan(traffic: int, hour: int, rain: bool, depot: str):
-    """Run the agent once per slider combination, then reuse that plan."""
+def cached_baseline():
+    """The rehearsed demo day. Live edits never change this plan."""
     agent = DeliveryAgent(graph(), config())
     return agent.run(
         orders(),
         riders(),
         slots(),
+        Conditions(float(DEMO_TRAFFIC), int(DEMO_HOUR), bool(DEMO_RAIN)),
+        depot=DEMO_DEPOT,
+    )
+
+
+@st.cache_data(show_spinner=False)
+def cached_plan(
+    traffic: int,
+    hour: int,
+    rain: bool,
+    depot: str,
+    orders_fp: tuple,
+    riders_fp: tuple,
+    blocked_fp: tuple,
+):
+    """Run the agent once per live combination, then reuse that plan."""
+    live_graph = graph_with_blocked_roads(graph(), blocked_fp)
+    agent = DeliveryAgent(live_graph, config())
+    return agent.run(
+        orders_from_key(orders_fp),
+        riders_from_key(riders_fp),
+        slots(),
         Conditions(float(traffic), int(hour), bool(rain)),
         depot=depot,
+        graph=live_graph,
     )
+
+
+def _sync_chat_into_live(new_state: dict) -> None:
+    """Copy chat actions back onto the live orders, roads, and sliders."""
+    if new_state.get("orders") is not None:
+        st.session_state.live_orders = clone_orders(new_state["orders"])
+    blocked = []
+    for item in new_state.get("blocked") or []:
+        if isinstance(item, (list, tuple)) and len(item) == 2:
+            blocked.append((str(item[0]), str(item[1])))
+    st.session_state.blocked_roads = blocked
+    conditions = new_state.get("conditions")
+    if conditions is not None:
+        st.session_state.traffic = int(conditions.traffic)
+        st.session_state.rain = bool(conditions.rain)
+        st.session_state.hour = int(conditions.hour)
 
 
 def agent_run() -> None:
@@ -48,16 +110,26 @@ def agent_run() -> None:
     )
 
     if "traffic" not in st.session_state:
-        st.session_state.traffic = 55
-        st.session_state.hour = 11
-        st.session_state.rain = True
-        st.session_state.depot = "Karwan Bazar"
+        st.session_state.traffic = DEMO_TRAFFIC
+        st.session_state.hour = DEMO_HOUR
+        st.session_state.rain = DEMO_RAIN
+        st.session_state.depot = DEMO_DEPOT
+    ensure_live_state(orders(), riders())
+    pending = st.session_state.pop("chat_pending", None)
+    if pending is not None:
+        # Apply chat edits before the sliders and editors are drawn.
+        _sync_chat_into_live(pending)
+        bump_live_rev()
 
     if st.button("Load demo example"):
-        st.session_state.traffic = 55
-        st.session_state.hour = 11
-        st.session_state.rain = True
-        st.session_state.depot = "Karwan Bazar"
+        st.session_state.traffic = DEMO_TRAFFIC
+        st.session_state.hour = DEMO_HOUR
+        st.session_state.rain = DEMO_RAIN
+        st.session_state.depot = DEMO_DEPOT
+        reset_live_state(orders(), riders())
+        st.session_state.chat_log = []
+        st.session_state.pop("chat_state", None)
+        st.session_state.pop("chat_pending", None)
         st.rerun()
 
     left, mid, right, depot_col = st.columns(4)
@@ -66,11 +138,57 @@ def agent_run() -> None:
     rain = right.checkbox("Raining", key="rain")
     depot = depot_col.selectbox("Depot", options=list(graph().adj), key="depot")
 
+    render_live_controls(list(graph().adj), list_road_labels(graph()), slots())
+
+    live_orders = list(st.session_state.live_orders)
+    live_riders = list(st.session_state.live_riders)
+    inactive = list(st.session_state.live_inactive)
+    working_riders = active_riders(live_riders, inactive)
+    blocked = blocked_key(st.session_state.blocked_roads)
+    live_graph = graph_with_blocked_roads(graph(), blocked)
+    _reachable_orders, skipped_orders = split_reachable_orders(live_graph, depot, live_orders)
+
+    if not live_orders:
+        st.info(
+            "No orders to plan. Add an order under Edit orders, riders & roads, "
+            "or click Load demo example to restore the demo batch."
+        )
+    if skipped_orders:
+        names = ", ".join(sorted({order.area for order in skipped_orders}))
+        st.warning(
+            f"Unreachable from {depot}: {names}. "
+            "Those destinations are cut off by the blocked roads, so they were left out of this plan."
+        )
+    if live_orders and not working_riders:
+        st.warning(
+            "No riders are active. Turn a rider on, or add a rider, so orders can be assigned."
+        )
+
     st.button("Run agent", type="primary")
-    plan = cached_plan(int(traffic), int(hour), bool(rain), depot)
-    baseline = cached_plan(*BASELINE)
+    plan = cached_plan(
+        int(traffic),
+        int(hour),
+        bool(rain),
+        depot,
+        orders_key(live_orders),
+        riders_key(working_riders),
+        blocked,
+    )
+    baseline = cached_baseline()
     diff = what_if(plan, baseline)
     label = "vs demo baseline"
+
+    if plan.schedule.assignment is None and live_orders and working_riders:
+        st.warning(plan.schedule.message or "The rider schedule has no solution for this batch.")
+    elif plan.schedule.assignment is not None and live_orders:
+        assigned = set(plan.schedule.assignment)
+        missing = [order.order_id for order in plan.orders if order.order_id not in assigned]
+        if missing:
+            st.warning(
+                "Some orders could not be given a rider with the current capacity: "
+                + ", ".join(missing)
+                + "."
+            )
 
     st.subheader("Today")
     c1, c2, c3, c4 = st.columns(4)
@@ -86,7 +204,8 @@ def agent_run() -> None:
     st.subheader("What if?")
     st.caption(
         "Move the sliders. Delay, late-risk, and utility update against the demo baseline. "
-        "The route only changes when the depot changes, because rain and traffic do not rebuild tours. "
+        "The route only changes when the depot, the orders, the riders, or the roads change, "
+        "because rain and traffic do not rebuild tours. "
         "Repeated slider values are cached, so the second visit is instant."
     )
     route_note = "same tours" if diff["route_same"] else "tours changed"
@@ -129,13 +248,29 @@ def agent_run() -> None:
     st.write(
         f"Route method: **{plan.tour.method}**. " + " → ".join([depot, *plan.tour.order, depot])
     )
+    if blocked:
+        st.caption(
+            "Blocked roads: "
+            + ", ".join(road_label(start, end) for start, end in blocked)
+            + ". The dashed red lines on the maps are closed."
+        )
 
     st.subheader("Orders")
-    st.dataframe(style_orders(orders_frame(orders())), hide_index=True, width="stretch")
+    if live_orders:
+        st.dataframe(style_orders(orders_frame(live_orders)), hide_index=True, width="stretch")
+    else:
+        st.info("The orders table is empty.")
 
     map_col, table_col = st.columns([1, 1])
     with map_col:
-        show_figure(draw_graph(graph(), plan.tour.full_path, "Planned tour"))
+        show_figure(
+            draw_graph(
+                graph(),
+                plan.tour.full_path,
+                "Planned tour",
+                blocked=list(blocked),
+            )
+        )
     with table_col:
         st.subheader("Decisions")
         frame = orders_frame(plan.orders)
@@ -150,7 +285,10 @@ def agent_run() -> None:
                 )
                 for row in plan.orders
             ]
-        st.dataframe(style_orders(frame), hide_index=True, width="stretch")
+        if plan.orders:
+            st.dataframe(style_orders(frame), hide_index=True, width="stretch")
+        else:
+            st.info("No planned orders to show.")
 
     st.subheader("Rider tours")
     tour_rows = [
@@ -161,7 +299,13 @@ def agent_run() -> None:
     from streamlit_folium import st_folium
 
     st_folium(
-        dhaka_map(graph(), plan.rider_tours, depot, area_briefs(plan, slots())),
+        dhaka_map(
+            graph(),
+            plan.rider_tours,
+            depot,
+            area_briefs(plan, slots()),
+            blocked=list(blocked),
+        ),
         height=480,
         width=None,
         returned_objects=[],
@@ -169,7 +313,8 @@ def agent_run() -> None:
     )
     st.caption(
         "Dot colour is the most urgent order in that area (red urgent, orange high, grey normal). "
-        "Click a dot for the rider, the ETA, and a short why. Lines are one colour per rider."
+        "Click a dot for the rider, the ETA, and a short why. Lines are one colour per rider. "
+        "Dashed red lines are blocked roads."
     )
 
     csv_col, pdf_col = st.columns(2)
@@ -194,7 +339,7 @@ def agent_run() -> None:
         )
         goal = plan.orders[0].area if plan.orders else depot
         if goal != depot:
-            trace = astar(graph(), depot, goal)
+            trace = astar(live_graph, depot, goal)
             think_player(search_frames(trace), "agent_astar", "search")
         think_player(tour_frames(plan.tour.full_path), "agent_tour", "tour")
 
@@ -227,21 +372,20 @@ def agent_run() -> None:
 
     st.subheader("Manager chat")
     st.caption(
-        "No internet model. The box matches a few sentence patterns. Try the examples in the help reply."
+        "No internet model. The box matches a few sentence patterns. Try the examples in the help reply. "
+        "Adding an order or blocking a road here updates the live tables and the map."
     )
     if "chat_log" not in st.session_state:
         st.session_state.chat_log = []
-    if "chat_state" not in st.session_state:
-        st.session_state.chat_state = {
-            "orders": orders(),
-            "conditions": Conditions(traffic, hour, rain),
-            "blocked": [],
-            "areas": list(graph().adj),
-            "plan": plan,
-            "graph": graph(),
-        }
-    st.session_state.chat_state["plan"] = st.session_state.chat_state.get("plan") or plan
-    st.session_state.chat_state["riders_live"] = riders()
+    st.session_state.chat_state = {
+        "orders": clone_orders(live_orders),
+        "conditions": Conditions(traffic, hour, rain),
+        "blocked": list(blocked),
+        "areas": list(graph().adj),
+        "plan": plan,
+        "graph": live_graph,
+        "riders_live": working_riders,
+    }
     typed = st.text_input("Message", key="chat_text", placeholder="why is o1 urgent?")
     if st.button("Send"):
         from modules.chat.parser import apply_chat
@@ -249,13 +393,14 @@ def agent_run() -> None:
         reply, new_state = apply_chat(
             typed,
             st.session_state.chat_state,
-            DeliveryAgent(graph(), config()),
-            riders(),
+            DeliveryAgent(live_graph, config()),
+            working_riders,
             slots(),
             depot,
         )
-        st.session_state.chat_state = new_state
+        st.session_state.chat_pending = new_state
         st.session_state.chat_log.append((typed, reply))
+        st.rerun()
     for message, reply in st.session_state.chat_log[-6:]:
         st.markdown(f"**You:** {message}")
         st.text(reply)

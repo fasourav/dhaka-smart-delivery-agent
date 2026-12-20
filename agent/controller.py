@@ -17,6 +17,7 @@ that the event actually changes. See modules/replan/replan.py.
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import asdict, replace
 from datetime import datetime
 
@@ -71,9 +72,21 @@ class DeliveryAgent:
             log.append(self.prolog.warning)
 
         depot_km = {area: round1(km) for area, km in shortest_distances(graph, depot).items()}
+        reachable_orders: list[Order] = []
+        skipped: list[Order] = []
         for order in orders:
             if order.area not in graph.adj:
                 raise KeyError(f"Unknown area on order {order.order_id}: {order.area}")
+            if not math.isfinite(depot_km.get(order.area, math.inf)):
+                skipped.append(order)
+                continue
+            reachable_orders.append(order)
+        if skipped:
+            names = ", ".join(f"{order.area} ({order.order_id})" for order in skipped)
+            log.append(
+                f"Unreachable from {depot}: {names}. Those orders were left out of this plan."
+            )
+        orders = reachable_orders
 
         prioritised = prioritise(orders, depot_km, self.rules)
         by_id = {order.order_id: order for order in prioritised}
