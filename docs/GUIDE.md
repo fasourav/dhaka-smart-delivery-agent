@@ -362,7 +362,7 @@ Other checks the tests lock in (±0.1 min):
 | 20 | 03:00 | 5.4 |
 | 50 | 13:00 | 22.3 |
 
-The output stays between 0 and 60. A small dip (under 1 minute) can appear when traffic rises, because two clipped shapes overlap. That is a known Mamdani effect. Mention it if a marker asks why the curve is not perfectly smooth. Do not "fix" it by changing the grid unless you also change the plan's table.
+The output stays between 0 and 60. A small dip (under 1 minute) can appear when traffic rises, because two clipped shapes overlap. That is a known Mamdani effect. Mention it if someone asks why the curve is not perfectly smooth. Do not "fix" it by changing the grid unless you also change the plan's table.
 
 See it: page **Fuzzy Logic**. The red line on the delay chart is the centroid.
 
@@ -466,13 +466,13 @@ Backup: the HTML file `docs/ui_prototype/index.html` runs with no Python. It sti
 
 **Utility weights.** `config.yaml`, under `utility`. Raising `km_weight` by 0.3 lowers U by exactly `0.3 * total_km`. The test checks that.
 
-**Randomness.** GA seed, ML seed and the game seed are in `config.yaml` and in the function arguments. Do not call `random.random()` with no seed inside an algorithm. Two runs of the same button must match, or the marker cannot reproduce your table.
+**Randomness.** GA seed, ML seed and the game seed are in `config.yaml` and in the function arguments. Do not call `random.random()` with no seed inside an algorithm. Two runs of the same button must match, or the results table cannot be reproduced.
 
 ## Common errors and fixes
 
 | What you see | What it usually means | Fix |
 |---|---|---|
-| `python` is not recognized | The installer did not add Python to PATH | Use `py -3.11` or reinstall and tick "Add to PATH". Open a new PowerShell |
+| `python` is not recognized | The installer did not add Python to PATH | Use `py -3` or reinstall Python 3.12+ and tick "Add to PATH". Open a new PowerShell |
 | `No module named streamlit` | The venv is not active, or pip installed into another Python | `.\.venv\Scripts\activate`, then `python -m pip install -r requirements.txt`. Run `python -m streamlit`, not a bare `streamlit`, if the Scripts folder is not on PATH |
 | `No module named agent` | The command was not started in the project folder | `cd` to the folder that contains `app` and `agent`, then run again |
 | Browser opens but the page is blank or spins | An exception in a page | Read the PowerShell window. The traceback names the file |
