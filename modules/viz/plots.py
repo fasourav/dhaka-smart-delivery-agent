@@ -16,8 +16,13 @@ from modules.fuzzy.delay_fis import DelayFIS, trap, tri
 from modules.graph.map_graph import to_networkx
 
 
-def draw_graph(g: Graph, path: list[str] | None = None, title: str = "") -> plt.Figure:
-    """Draw the 20 areas. `path` edges are drawn in indigo."""
+def draw_graph(
+    g: Graph,
+    path: list[str] | None = None,
+    title: str = "",
+    blocked: list[tuple[str, str]] | None = None,
+) -> plt.Figure:
+    """Draw the 20 areas. `path` edges are drawn in indigo. Blocked roads are dashed red."""
     built = to_networkx(g)
     pos = {name: (xy[0], -xy[1]) for name, xy in g.pos.items()}
     fig, ax = plt.subplots(figsize=(8, 9))
@@ -27,6 +32,21 @@ def draw_graph(g: Graph, path: list[str] | None = None, title: str = "") -> plt.
         nx.draw_networkx_edges(
             built, pos, edgelist=highlight, ax=ax, edge_color="#4f46e5", width=3.2
         )
+    if blocked:
+        closed = []
+        for start, end in blocked:
+            if start in pos and end in pos:
+                closed.append((start, end))
+        if closed:
+            nx.draw_networkx_edges(
+                built,
+                pos,
+                edgelist=closed,
+                ax=ax,
+                edge_color="#dc2626",
+                width=2.4,
+                style="dashed",
+            )
     colors = []
     for name in built.nodes:
         if path and name in path:

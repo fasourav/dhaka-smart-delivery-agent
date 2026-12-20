@@ -64,6 +64,7 @@ Walk through the program. There is no separate write-up to produce.
 
 - `add an urgent medicine order to Banani`
 - `block road Mohakhali to Gulshan 1`
+- `block Mohakhali to Banani`
 - `it is raining`
 - `why is o1 urgent?`
 - `show rider 2 route`
@@ -71,6 +72,8 @@ Walk through the program. There is no separate write-up to produce.
 Anything else gets the help text. There is no language model and no API key. File: `modules/chat/parser.py`.
 
 **7. Dashboard and what-if.** On **Agent Run** the four cards at the top are total km, predicted on-time percent, urgent orders, and riders who have stops. The small delta under each card is the change from the demo baseline (traffic 55, 11:00, raining, depot Karwan Bazar). The **What if?** table shows delay, mean P(late), utility, and whether the tours changed. Rain and traffic do not rebuild the tours, so the route usually stays put and only the risk numbers move. A repeated slider value is cached. File: `modules/plan/summary.py`.
+
+**7b. Live orders, riders, and roads.** Under the sliders, open **Edit orders, riders & roads**. Add or delete an order, turn a rider off, or close a road such as Mohakhali ↔ Banani. The plan, the Dhaka map, and the rider sheets rebuild from that live list. Blocked roads are dashed red. If a closure cuts an area off from the depot, the page names the unreachable area and keeps planning the rest. **Load demo example** puts traffic 55, 11:00, rain, Karwan Bazar, the original orders and riders, and open roads back, so the 96.7 km demo stays reproducible. Files: `modules/live/state.py`, `app/live_controls.py`.
 
 **8. Watch the agent think.** On **Informed Search**, under **Watch A***, press **Step** or **Play**. Each step names the node being expanded, the frontier still waiting, the nodes already explored, and `f = g + h`. **Agent Run** has the same player inside **Watch the agent think**, plus a second player that grows the tour one area at a time. The frames come from the search trace, so they are the same every run. File: `modules/search/playback.py`.
 

@@ -28,6 +28,7 @@ Dhaka Smart Delivery Agent is a standalone AI project: a utility-based agent for
 | Map | OpenStreetMap, one colour per rider | `modules/viz/real_map.py` |
 | Chat | Pattern matcher for a few manager commands. No API key | `modules/chat` |
 | Dashboard and what-if | Km, on-time %, urgent orders, riders busy, with deltas against the demo baseline. Sliders are cached | Agent Run |
+| Live demo controls | Add, edit, or delete orders and riders, and block roads. The plan, map, and sheets rebuild at once | Agent Run |
 | Watch the search | Step and Play through A* (frontier, explored, f = g + h) and the tour as it grows | Informed Search, Agent Run |
 | Compare algorithms | BFS, DFS, UCS, IDS, Greedy, A*, hill climbing on one pair and on every pair | Compare algorithms page |
 | Rider shifts | Per-slot capacity, a shift-wide max, and shift hours. The CSP says why a batch is impossible | `data/riders.csv`, M05 |

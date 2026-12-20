@@ -15,6 +15,7 @@ HELP = (
     "I can do a few things, typed in plain English:\n"
     "- add an urgent medicine order to Banani\n"
     "- block road Mohakhali to Gulshan 1\n"
+    "- block Mohakhali to Banani\n"
     "- it is raining\n"
     "- it stopped raining\n"
     "- traffic is 80\n"
@@ -27,7 +28,7 @@ _ADD = re.compile(
     r"^add (?:an? )?(?:(urgent) )?([a-z]+) order to ([a-z0-9 ]+)$",
     re.IGNORECASE,
 )
-_BLOCK = re.compile(r"^block road (.+?) to (.+)$", re.IGNORECASE)
+_BLOCK = re.compile(r"^block (?:road )?(.+?) to (.+)$", re.IGNORECASE)
 _WHY = re.compile(r"^why is ([a-z0-9_-]+)\b", re.IGNORECASE)
 _SHOW = re.compile(r"^show (.+?) route$", re.IGNORECASE)
 _TRAFFIC = re.compile(r"^traffic(?: is)? (\d+)$", re.IGNORECASE)

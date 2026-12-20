@@ -58,10 +58,12 @@ def dhaka_map(
     rider_tours: dict[str, TourResult] | None = None,
     depot: str = "Karwan Bazar",
     briefs: dict[str, dict] | None = None,
+    blocked: list[tuple[str, str]] | None = None,
 ) -> folium.Map:
     """Areas as dots, each rider's road path as a coloured line."""
     rider_tours = rider_tours or {}
     briefs = briefs or {}
+    blocked = blocked or []
     centre = graph.latlon.get(depot, (23.78, 90.40))
     fmap = folium.Map(location=[centre[0], centre[1]], zoom_start=12, tiles="OpenStreetMap")
     for name, (lat, lon) in graph.latlon.items():
@@ -94,4 +96,17 @@ def dhaka_map(
                 opacity=0.85,
                 tooltip=f"{rider_id}: {tour.cost_km:.1f} km",
             ).add_to(fmap)
+    for start, end in blocked:
+        if start not in graph.latlon or end not in graph.latlon:
+            continue
+        lat1, lon1 = graph.latlon[start]
+        lat2, lon2 = graph.latlon[end]
+        folium.PolyLine(
+            [[lat1, lon1], [lat2, lon2]],
+            color="#dc2626",
+            weight=4,
+            opacity=0.9,
+            dash_array="8 8",
+            tooltip=f"Blocked: {start} ↔ {end}",
+        ).add_to(fmap)
     return fmap

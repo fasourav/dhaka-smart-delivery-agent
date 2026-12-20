@@ -49,6 +49,9 @@ def think_player(frames: list[dict], key: str, kind: str = "search") -> None:
         return
     last = len(frames) - 1
     formatter = format_tour_frame if kind == "tour" else format_search_frame
+    if last <= 0:
+        st.text(formatter(frames[0]))
+        return
     step_key = f"{key}_step"
     if step_key not in st.session_state:
         st.session_state[step_key] = 0

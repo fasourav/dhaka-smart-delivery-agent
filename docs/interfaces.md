@@ -142,10 +142,24 @@ utility(plan, weights) -> float
 
 `weights` maps `URGENT`, `HIGH`, `NORMAL`, `LOW`, and `km`.
 
+## Live demo `modules/live/state.py`
+
+```text
+clone_orders(orders) -> list[Order]
+clone_riders(riders) -> list[Rider]
+next_order_id(orders) -> str
+graph_with_blocked_roads(graph, blocked) -> Graph
+split_reachable_orders(graph, depot, orders) -> tuple[list[Order], list[Order]]
+orders_from_rows(rows, areas) -> tuple[list[Order], list[str]]
+riders_from_rows(rows) -> tuple[list[Rider], list[str]]
+```
+
+`blocked` is a list of `(start, end)` pairs or labels such as `Mohakhali ↔ Banani`. The original graph is not mutated.
+
 ## M13 `modules/viz/plots.py`
 
 ```text
-draw_graph(g, path=None, title="") -> Figure
+draw_graph(g, path=None, title="", blocked=None) -> Figure
 plot_convergence(history) -> Figure
 plot_memberships(fis, inputs=None) -> Figure
 plot_confusion(cm, labels, title) -> Figure
