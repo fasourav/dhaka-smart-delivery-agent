@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/11_Machine_Learning.py - Machine Learning page
+# Runs Hamim's classifiers
+# ------------------------------------------------------------
+
 """Decision tree, Naive Bayes and the small neural network."""
 
 import sys

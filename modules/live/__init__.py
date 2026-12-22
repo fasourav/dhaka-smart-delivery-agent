@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Joty (Part 2 - Scheduling, Logic, Priority Rules & Live Editing)
+# File: modules/live/__init__.py - Live demo helpers package
+# ------------------------------------------------------------
+
 """Live demo helpers: orders, riders, and blocked roads. No Streamlit here."""
 
 from modules.live.state import (

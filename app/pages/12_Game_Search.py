@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/12_Game_Search.py - Game Search page
+# Runs Hamim's minimax and alpha-beta
+# ------------------------------------------------------------
+
 """You against the AI courier. Minimax with and without alpha-beta."""
 
 import sys

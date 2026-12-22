@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/03_Uninformed_Search.py - Uninformed Search page
+# Runs Taha's uninformed search
+# ------------------------------------------------------------
+
 """BFS, DFS, UCS, DLS and IDS, with a step trace."""
 
 import sys

@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: tests/test_app_smoke.py - Headless load of every Streamlit page
+# ------------------------------------------------------------
+
 """Every Streamlit page loads, and the main button on each page does not raise."""
 
 from pathlib import Path

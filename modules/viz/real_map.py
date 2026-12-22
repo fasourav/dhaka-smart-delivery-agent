@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/viz/real_map.py - OpenStreetMap view with one colour per rider
+# ------------------------------------------------------------
+
 """A real Dhaka map (OpenStreetMap tiles) with one colour per rider.
 
 folium draws the tiles. The page passes the returned map to streamlit-folium.

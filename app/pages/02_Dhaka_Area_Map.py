@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/02_Dhaka_Area_Map.py - Dhaka Area Map page
+# Shows Taha's map graph and plots
+# ------------------------------------------------------------
+
 """The 20-area graph the search algorithms run on."""
 
 import sys

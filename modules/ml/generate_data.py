@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/ml/generate_data.py - Synthetic delivery dataset
+# ------------------------------------------------------------
+
 """M10. Synthetic delivery dataset.
 
 The label is made from a formula plus noise, with seed 2026, the same recipe

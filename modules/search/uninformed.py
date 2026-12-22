@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/search/uninformed.py - Uninformed search: BFS, DFS, UCS, DLS and IDS
+# ------------------------------------------------------------
+
 """M02. Uninformed search: BFS, DFS, UCS, DLS and IDS.
 
 These algorithms do not know which way the goal is. They only see the roads.

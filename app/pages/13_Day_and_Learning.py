@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/13_Day_and_Learning.py - Day and Learning page
+# Runs Fardin's simulated day and Hamim's learning store
+# ------------------------------------------------------------
+
 """Simulated day: events, re-planning, then a retrain on the day's outcomes."""
 
 import sys

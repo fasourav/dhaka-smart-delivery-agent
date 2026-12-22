@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/tsp/nearest_neighbour.py - Nearest-neighbour TSP heuristic
+# ------------------------------------------------------------
+
 """M04. Nearest-neighbour heuristic for the travelling salesperson problem.
 
 Start at the depot. Repeatedly go to the closest stop that has not been

@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/08_Expert_System.py - Expert System page
+# Runs Joty's priority expert system
+# ------------------------------------------------------------
+
 """Forward chaining and four conflict-resolution strategies."""
 
 import sys

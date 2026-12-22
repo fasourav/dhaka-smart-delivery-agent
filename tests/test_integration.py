@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: tests/test_integration.py - Full agent pipeline test cases
+# ------------------------------------------------------------
+
 """M12. One full agent run on the dashboard sample, plus the fallbacks."""
 
 import time

@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/07_First_Order_Logic.py - First-Order Logic page
+# Runs Joty's Prolog bridge and fallback rules
+# ------------------------------------------------------------
+
 """Editable Prolog-style knowledge base and a backward-chaining proof."""
 
 import sys

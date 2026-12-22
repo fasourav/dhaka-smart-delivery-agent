@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/search/compare.py - Compare every search algorithm on one pair or the whole map
+# ------------------------------------------------------------
+
 """Run every search on one pair of areas, or on every ordered pair.
 
 The numbers are the same ones the single-algorithm pages show. A row is

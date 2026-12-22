@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/learning/history.py - Append a day's outcomes and retrain
+# Retrains Hamim's ML models after Fardin's simulated day
+# ------------------------------------------------------------
+
 """Append one simulated day's outcomes and retrain the fast classifiers.
 
 The rows are still synthetic. 'Actual' lateness is drawn from the plan's own

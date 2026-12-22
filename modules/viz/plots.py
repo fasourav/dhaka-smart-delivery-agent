@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/viz/plots.py - Charts for the Streamlit pages
+# ------------------------------------------------------------
+
 """Charts for the Streamlit pages.
 
 These functions only draw. They do not search, schedule or train anything.

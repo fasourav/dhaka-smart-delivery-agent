@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: tests/test_plots.py - Plot helper test cases
+# ------------------------------------------------------------
+
 """M13. Plot helpers return a figure and do not raise."""
 
 import numpy as np

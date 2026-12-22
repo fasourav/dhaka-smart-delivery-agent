@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/graph/map_graph.py - Dhaka area graph and straight-line heuristic
+# ------------------------------------------------------------
+
 """M01. Dhaka area graph and the straight-line heuristic.
 
 Textbook idea: a search problem needs states, actions and a step cost.

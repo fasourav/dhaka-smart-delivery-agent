@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/06_CSP.py - CSP scheduling page
+# Runs Joty's rider scheduler
+# ------------------------------------------------------------
+
 """Backtracking, MRV and forward checking for rider time slots."""
 
 import sys

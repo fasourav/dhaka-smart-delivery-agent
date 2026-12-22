@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Joty (Part 2 - Scheduling, Logic, Priority Rules & Live Editing)
+# File: modules/csp/rider_scheduler.py - Rider and time-slot assignment with backtracking
+# Uses Fardin's Order and Rider types
+# ------------------------------------------------------------
+
 """M05. Rider scheduling as a constraint satisfaction problem.
 
 Variables: one per order.

@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/search/informed.py - A* and Greedy Best-First search
+# ------------------------------------------------------------
+
 """M03. Informed search: greedy best-first, A*, and hill climbing.
 
 The heuristic h(n) is the straight-line distance from n to the goal.

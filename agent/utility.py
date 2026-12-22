@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: agent/utility.py - Utility U for the whole plan
+# Reads the finished plan from Fardin's controller types
+# ------------------------------------------------------------
+
 """M12. The utility function that makes this a utility-based agent.
 
     U = sum over orders of  weight(priority) * (1 - P(late))  -  km_weight * total_km

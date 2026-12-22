@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/10_Fuzzy_Logic.py - Fuzzy Logic page
+# Runs Hamim's fuzzy delay system
+# ------------------------------------------------------------
+
 """Mamdani fuzzy delay: traffic and hour to minutes."""
 
 import sys

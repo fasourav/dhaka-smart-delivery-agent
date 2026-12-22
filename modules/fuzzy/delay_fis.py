@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/fuzzy/delay_fis.py - Mamdani fuzzy system for delay in minutes
+# ------------------------------------------------------------
+
 """M09. Mamdani fuzzy system: traffic and time of day -> delay in minutes.
 
 People say "traffic is medium" instead of "traffic is 47%". A fuzzy set lets

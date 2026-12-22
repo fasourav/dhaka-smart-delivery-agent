@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/routing/multi_rider.py - One closed tour per assigned rider
+# ------------------------------------------------------------
+
 """Split a solved schedule into one closed tour per rider.
 
 The CSP has already decided who can take which order (vehicle, zone, capacity,

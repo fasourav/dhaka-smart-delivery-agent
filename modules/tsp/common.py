@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/tsp/common.py - Shared TSP helpers
+# ------------------------------------------------------------
+
 """Shared TSP helpers: clean the stop list, distance matrix, tour cost, full road path."""
 
 from __future__ import annotations

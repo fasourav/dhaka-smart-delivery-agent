@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Joty (Part 2 - Scheduling, Logic, Priority Rules & Live Editing)
+# File: modules/expert/priority_rules.py - Forward-chaining expert system for order priority
+# ------------------------------------------------------------
+
 """M07. Forward-chaining expert system for order priority.
 
 Working memory starts with the facts we know (type, distance, express, ...).

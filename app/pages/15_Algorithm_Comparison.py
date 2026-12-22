@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/15_Algorithm_Comparison.py - Algorithm Comparison page
+# Runs Taha's search comparison and plots
+# ------------------------------------------------------------
+
 """Every search algorithm, on one pair and across the whole map."""
 
 import sys

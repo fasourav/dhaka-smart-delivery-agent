@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/04_Informed_Search.py - Informed Search page
+# Runs Taha's informed search
+# ------------------------------------------------------------
+
 """Greedy best-first, A*, and hill climbing."""
 
 import sys
