@@ -45,6 +45,8 @@ A plain-English walkthrough of each algorithm, with the project's own numbers, i
 - Python 3.12+ (tested on 3.12–3.14)
 - Streamlit for the app
 - NetworkX, NumPy, pandas, Matplotlib, scikit-learn, scikit-fuzzy, PyYAML, joblib
+- Folium and streamlit-folium for the OpenStreetMap view
+- fpdf2 for the rider PDF sheets
 - Optional: SWI-Prolog 9 and pyswip
 - pytest
 
@@ -57,7 +59,9 @@ dhaka-smart-delivery-agent/
 ├── README.md
 ├── start_demo.bat              Windows one-click launcher
 ├── requirements.txt
+├── pyproject.toml              pytest and Black settings
 ├── config.yaml                 utility weights, speed, seeds
+├── .streamlit/config.toml      light and dark theme
 ├── agent/                      controller, shared data types, utility U
 ├── modules/
 │   ├── graph/                  M01 map
@@ -70,10 +74,24 @@ dhaka-smart-delivery-agent/
 │   ├── fuzzy/                  M09 Mamdani delay
 │   ├── ml/                     M10 dataset, three classifiers
 │   ├── game/                   M11 minimax and alpha-beta
-│   └── viz/                    charts
-├── app/                        Streamlit home page and pages/
+│   ├── viz/                    charts and the OpenStreetMap view
+│   ├── replan/                 simulated day and re-planning
+│   ├── routing/                one tour per rider
+│   ├── explain/                Why? cards
+│   ├── chat/                   manager command matcher
+│   ├── plan/                   dashboard and what-if numbers
+│   ├── export/                 plan CSV and rider PDF sheets
+│   ├── live/                   live orders, riders, and blocked roads
+│   └── learning/               remembered simulated days
+├── app/
+│   ├── Home.py                 Agent Run, the home page
+│   ├── live_controls.py        editors for orders, riders, and roads
+│   └── pages/                  one Streamlit page per module
 ├── data/                       areas, roads, orders, riders, rules, deliveries
-├── scripts/launch_demo.py      starts Streamlit and the app window
+├── models/                     saved classifiers after the first train
+├── scripts/
+│   ├── launch_demo.py          starts Streamlit and the app window
+│   └── refresh_roads.py        refresh road kilometres from OSRM
 ├── experiments/run_all.py      experiments E1–E8
 ├── results/                    CSV tables from the experiments
 ├── tests/                      the project's test cases
@@ -85,17 +103,48 @@ dhaka-smart-delivery-agent/
     └── ui_prototype/           earlier HTML mockup; still the old planning kilometres (A* 18.0 km, one tour 67.9 km, 300 rows)
 ```
 
+## Requirements
+
+- Python **3.12, 3.13, or 3.14**. The project was tested on that range. Check with `python --version` (Windows) or `python3 --version` (macOS or Linux).
+- Internet for the first package install, and later for the OpenStreetMap tiles. The algorithms themselves run offline.
+- Windows: Google Chrome is preferred. Microsoft Edge also works. If neither is installed, the launcher opens the default browser.
+- Optional: [SWI-Prolog 9](https://www.swi-prolog.org/download/stable). Without it, the same vehicle rules run in Python.
+
+On Debian or Ubuntu, `python3 -m venv` also needs the matching venv package, for example `sudo apt install python3.12-venv`.
+
+## Get the code
+
+```bash
+git clone https://github.com/fasourav/dhaka-smart-delivery-agent.git
+cd dhaka-smart-delivery-agent
+```
+
+You can also download the ZIP from GitHub and unpack it. In every later step, stay in the folder that contains `app`, `requirements.txt`, and `start_demo.bat`.
+
 ## Setup and run
 
-### One-Click Launch (Windows)
+### One-click launch (Windows)
 
-Double-click `start_demo.bat` in this folder. The first run finds Python 3.12 or newer, creates `.venv`, and installs `requirements.txt`. Later runs skip that setup and start quickly. The launcher opens the Streamlit app in its own Google Chrome window, or Microsoft Edge if Chrome is not installed. If neither browser is found, it opens the default browser. Click **X** on that window to shut Streamlit down and leave the virtual environment.
+1. Install Python 3.12 or newer from [python.org](https://www.python.org/downloads/). During setup, tick **Add python.exe to PATH**.
+2. Open the project folder and double-click `start_demo.bat`.
 
-If Python 3.12+ is missing, the window stays open with a short message so you can install it from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**.
+**First run.** The launcher looks for Python 3.12+ (`py -3`, then `python`, then `python3`). It creates a virtual environment in `.venv`, upgrades pip, and installs `requirements.txt`. That first install can take a few minutes. Leave the black window open until the app appears.
+
+**Later runs.** If `.venv` already exists and `requirements.txt` has not changed, the launcher skips the install and starts quickly. If `requirements.txt` changed, it installs again.
+
+**Which window opens.** The launcher starts Streamlit, then opens the app in its own Google Chrome window. If Chrome is not installed, it uses Microsoft Edge. If neither browser is found, it opens the default browser and the console says: press Enter in that window to stop Streamlit, or close the window.
+
+**How to stop.** Click **X** on the Chrome or Edge app window. That shuts Streamlit down. The `.venv` folder stays on disk, so the next launch is fast. Closing the console window also stops the demo.
+
+**If Python is missing.** The console stays open with a short message. Install Python 3.12, 3.13, or 3.14, tick **Add python.exe to PATH**, then double-click `start_demo.bat` again.
+
+If port 8501 is already taken, the launcher uses the next free localhost port and prints the address.
+
+You can also start the same windowed demo from an activated virtual environment with `python scripts/launch_demo.py`.
 
 ### Windows (manual)
 
-Open PowerShell in this folder (the one that contains `app` and `requirements.txt`).
+Open PowerShell in the project folder (the one that contains `app` and `requirements.txt`).
 
 ```powershell
 py -3 -m venv .venv
@@ -106,37 +155,77 @@ python -m pytest -q
 python -m streamlit run app/Home.py
 ```
 
-If `py -3` is not found, install Python 3.12, 3.13, or 3.14 from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**. Then use `python -m venv .venv` instead of `py -3 -m venv .venv`.
+If `py -3` is not found, install Python 3.12, 3.13, or 3.14 from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**. Then use `python -m venv .venv` instead of `py -3 -m venv .venv`. After a new install, open a **new** PowerShell window so PATH is updated.
 
-The browser opens at `http://localhost:8501` on **Agent Run**, the home page. In the left sidebar, the module pages are grouped under **How it works**. Each page has **Load demo example**. The top-right menu has Settings → Theme for light and dark. Stop the app with Ctrl+C.
+Streamlit prints a **Local URL**, usually `http://localhost:8501`. Open that address in your browser. **Agent Run** is the home page. In the left sidebar, the module pages are grouped under **How it works**. Stop the app with Ctrl+C in the PowerShell window.
+
+To leave the virtual environment later, run `deactivate`.
 
 ### macOS or Linux
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m pytest -q
 python -m streamlit run app/Home.py
 ```
 
+Open the Local URL that Streamlit prints, usually `http://localhost:8501`. Stop the app with Ctrl+C.
+
+After the virtual environment is active, `python scripts/launch_demo.py` starts Streamlit and, when Chrome is on PATH, opens the same kind of dedicated app window used on Windows. Close that window to stop Streamlit.
+
 ### Optional: SWI-Prolog
 
-The vehicle rules in `modules/logic/rules.pl` run in SWI-Prolog when it is installed, and in pure Python when it is not. The answers match either way.
+The vehicle rules in `modules/logic/rules.pl` run in SWI-Prolog when it is installed, and in pure Python when it is not. The answers match either way. The app still runs if Prolog is missing.
 
 1. Install [SWI-Prolog 9](https://www.swi-prolog.org/download/stable) and leave **Add to PATH** ticked.
 2. Open a new terminal, activate the virtual environment, and run `swipl --version`.
 3. `pyswip` is already in `requirements.txt`. The agent uses Prolog when `swipl` works.
 4. To force the Python engine, set `prolog: python` in `config.yaml`.
 
+## How to use the demo
+
+Stay on **Agent Run** for the full pipeline. The four riders in the sample file are Rahim, Karim, Sumi, and Jamal. The rehearsed demo uses six orders and three busy riders; the tours add up to **96.7 km**.
+
+1. Click **Load demo example**. That restores traffic 55, start hour 11, raining, depot Karwan Bazar, the original six orders, the four riders, and open roads.
+2. Move **Traffic %** and **Start hour**, tick or clear **Raining**, or change **Depot**. The **Today** cards (total km, predicted on time, urgent orders, riders busy) and the **What if?** table update against the demo baseline. Rain and traffic change delay and late-risk. The tours change when the depot, the orders, the riders, or the roads change. A repeated slider value is cached, so the second visit is instant. The plan rebuilds as you change these controls. **Run agent** is on the page as well.
+3. Open **Edit orders, riders & roads**. Changes here rebuild the plan, the map, and the rider sheets.
+   - **Orders.** Under **Add an order**, set the id, destination, item, weight, flags, and time slot, then click **Add order**. Under **Edit or delete orders**, change a cell in the table, or click **Delete** next to an order.
+   - **Riders.** Under **Turn riders on or off**, clear a checkbox to leave that rider out of the plan, or click **Delete rider**. **Edit rider details** is a table of vehicle, capacity, zones, max items, and shift hours. Under **Add a rider**, fill in the name and the other fields, then click **Add rider**.
+   - **Roads.** Choose one or more roads in **Blocked roads**. Closed roads show as dashed red lines. **Unblock all roads** opens every road again. If a closure cuts an area off from the depot, the page names that area and still plans the rest.
+4. Click **Load demo example** again when you want the 96.7 km demo back.
+5. Open **Watch the agent think** to Step or Play through A* and the growing tour. Open a **Why?** card for one order. Use **Download plan CSV** or **Download rider sheet PDF** for the current plan. **Manager chat** accepts a few typed commands, such as `why is o1 urgent?`.
+
+The left sidebar keeps **Agent Run** at the top. The other pages sit under **How it works**. Most of those pages have **Load demo example**. Game Search uses **Load demo example / new game**. For light or dark colours, open the menu at the top right and choose **Light** or **Dark**.
+
+The OpenStreetMap tiles need the internet. A plain-English tour of every page is in [docs/GUIDE.md](docs/GUIDE.md).
+
 ## Tests and experiments
 
-```powershell
+Activate the virtual environment first (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS or Linux). Then run:
+
+```bash
 python -m pytest -q
 python experiments/run_all.py
 ```
 
-`pytest` checks the current roads (A* 18.5 km versus BFS 26.1 km on Mohammadpur → Bashundhara, three rider tours totalling 96.7 km, CSP backtrack counts, Bayes, fuzzy delay, the three classifiers, re-planning, the chat commands, shifts and max items, the search playback frames, the CSV and PDF exports, the day database, and a headless load of every page including Play, Step, and the download buttons). `experiments/run_all.py` writes E1–E8 as CSV files in `results/`.
+`pytest` checks the current roads (A* 18.5 km versus BFS 26.1 km on Mohammadpur → Bashundhara, three rider tours totalling 96.7 km, CSP backtrack counts, Bayes, fuzzy delay, the three classifiers, re-planning, the chat commands, shifts and max items, the search playback frames, the CSV and PDF exports, the day database, the live order/rider/road helpers, the Windows launcher helpers, and a headless load of every page including Play, Step, and the download buttons). `experiments/run_all.py` writes E1–E8 as CSV files in `results/`. The kilometre and node-count columns stay the same from run to run. The millisecond column can change.
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| `python` or `py` is not recognized, or `start_demo.bat` says Python 3.12+ was not found | Install Python 3.12, 3.13, or 3.14 from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**. Close the terminal and open a new one. On Windows you can also try `py -3 --version`. |
+| `python3 -m venv .venv` fails with `ensurepip is not available` | On Debian or Ubuntu, install the venv package for your Python, for example `sudo apt install python3.12-venv`, then delete `.venv` and create it again. |
+| Package installation failed | Read the pip messages in the same window. Check the internet connection, then run `python -m pip install -r requirements.txt` again from the activated virtual environment. |
+| `No module named streamlit` or `No module named agent` | Activate `.venv`, and start the command in the project folder (the one that contains `app` and `requirements.txt`). Use `python -m streamlit run app/Home.py`. |
+| Port 8501 is already in use | Stop the other Streamlit window with Ctrl+C, or open the Local URL that the new run prints. The one-click launcher already picks the next free port. |
+| The browser did not open after the manual `streamlit run` command | Copy the **Local URL** from the terminal (`http://localhost:8501`) into Chrome or Edge. |
+| The map is blank | The OpenStreetMap tiles need the internet. The tables and the algorithms still run. |
+| You want a fresh install | Stop the app. Delete the `.venv` folder. On Windows, double-click `start_demo.bat` again, or repeat the manual venv and pip steps. On macOS or Linux, repeat the venv and pip steps. |
+| `SWI-Prolog is not available` in the agent log | The run is still valid. Install SWI-Prolog 9 and open a new terminal, or leave the Python fallback. |
 
 ## Team
 
@@ -149,12 +238,12 @@ Four people. The file each person owns is listed in [docs/TEAM_GUIDE.md](docs/TE
 | Person 3 | The map, Bayes, fuzzy delay, and the game |
 | Person 4 | The dataset, the three classifiers, charts, and the Streamlit app |
 
-Shared types live in `agent/models.py`. Do not rename a field alone. The contract is written down in [docs/interfaces.md](docs/interfaces.md).
+Shared types live in `agent/models.py`. The contract is written down in [docs/interfaces.md](docs/interfaces.md). If a field must change, update that contract in the same change.
 
 ## Data
 
-Road kilometres in `data/roads.csv` are driving distances from the public OSRM demo server on 10 December 2026 (`source` column `osrm_2026-12-10`). They are the route between one landmark per area, rounded to 0.1 km. They are not a full street survey. The straight-line check uses real latitude and longitude, and every road is at least that long, so A* stays admissible. Mohammadpur → Bashundhara is 18.5 km with UCS and A*, and 26.1 km with BFS.
+Road kilometres in `data/roads.csv` are driving distances from the public OSRM demo server on 10 December 2026 (`source` column `osrm_2026-12-10`). They are the route between one landmark per area, rounded to 0.1 km. They are a planning sample for this demo. The straight-line check uses real latitude and longitude, and every road is at least that long, so A* stays admissible. Mohammadpur → Bashundhara is 18.5 km with UCS and A*, and 26.1 km with BFS.
 
 Refresh them with `python scripts/refresh_roads.py`. If the OSRM server cannot be reached, the script writes straight-line km times 1.35 and says so in the `source` column. Then re-run the tests and update any expected kilometres that moved.
 
-The 1,200 delivery rows are synthetic. The recipe is in [docs/GUIDE.md](docs/GUIDE.md) and `modules/ml/simulate_history.py`. The sidebar keeps **Agent Run** as the home page. The module pages, Day and learning, Manager chat, and Compare algorithms are under **How it works**. `data/agent_history.db` is created when you run a simulated day and is not committed.
+The 1,200 delivery rows are synthetic. The recipe is in [docs/GUIDE.md](docs/GUIDE.md) and `modules/ml/simulate_history.py`. The sidebar keeps **Agent Run** as the home page. The module pages, Day and learning, Manager chat, and Compare algorithms are under **How it works**. `data/agent_history.db` is created when you run a simulated day and stays on your machine. Saved classifiers go in `models/` after the first train.

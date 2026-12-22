@@ -87,7 +87,7 @@ Anything else gets the help text. There is no language model and no API key. Fil
 
 **13. Days are remembered.** **Day and learning** writes each simulated day into `data/agent_history.db` (created automatically, not committed). Close the app, open it again, and the table is still there. **Reset history** deletes the rows.
 
-**14. Light and dark.** The colours live in `.streamlit/config.toml`. Use the menu at the top right, then Settings, then Theme. Both themes set a background and a text colour so the page stays readable.
+**14. Light and dark.** The colours live in `.streamlit/config.toml`. Open the menu at the top right and choose Light or Dark. Both themes set a background and a text colour so the page stays readable.
 
 Open the app, stay on **Agent Run**, and read the bullets under "Why the agent decided this". That list is this pipeline.
 
