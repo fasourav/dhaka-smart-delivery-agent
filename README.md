@@ -231,12 +231,12 @@ python experiments/run_all.py
 
 Four people. The file each person owns is listed in [docs/TEAM_GUIDE.md](docs/TEAM_GUIDE.md).
 
-| Person | Owns |
-|---|---|
-| Person 1 | Search, TSP, the agent controller, and utility |
-| Person 2 | CSP, Prolog rules, and the expert system |
-| Person 3 | The map, Bayes, fuzzy delay, and the game |
-| Person 4 | The dataset, the three classifiers, charts, and the Streamlit app |
+| Person | Part | Main files |
+|---|---|---|
+| Taha | Part 1: Map, Search, Routing & Launching | `modules/graph/`, `modules/search/`, `modules/tsp/`, `modules/routing/`, `modules/viz/`, `scripts/`, `start_demo.bat` |
+| Joty | Part 2: Scheduling, Logic, Priority Rules & Live Editing | `modules/csp/`, `modules/logic/`, `modules/expert/`, `modules/explain/`, `modules/live/`, `app/live_controls.py` |
+| Hamim | Part 3: Uncertainty, Learning, Utility, Game Search & Chat | `modules/fuzzy/`, `modules/uncertainty/`, `modules/ml/`, `modules/game/`, `modules/learning/`, `modules/plan/`, `modules/chat/`, `agent/utility.py` |
+| Fardin | Integration, Main Screen, Re-planning & Testing | `agent/` (except `utility.py`), `app/` (except `live_controls.py`), `modules/replan/`, `modules/export/`, `tests/`, `experiments/run_all.py` |
 
 Shared types live in `agent/models.py`. The contract is written down in [docs/interfaces.md](docs/interfaces.md). If a field must change, update that contract in the same change.
 
