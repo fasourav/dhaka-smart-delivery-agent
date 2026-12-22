@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: agent/models.py - Shared data types used by every module
+# ------------------------------------------------------------
+
 """Shared data types. Every module passes these objects around.
 
 The field names are the interface contract shared by every module.

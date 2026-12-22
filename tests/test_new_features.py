@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: tests/test_new_features.py - Re-planning, chat, tours, explanations, learning
+# ------------------------------------------------------------
+
 """Re-planning, chat, multi-rider tours, explanations, and learning."""
 
 import pytest

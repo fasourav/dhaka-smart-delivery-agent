@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Joty (Part 2 - Scheduling, Logic, Priority Rules & Live Editing)
+# File: modules/logic/prolog_bridge.py - First-order logic bridge to Prolog or the Python fallback
+# ------------------------------------------------------------
+
 """M06. Delivery rules in first-order logic.
 
 The knowledge base is modules/logic/rules.pl. When SWI-Prolog is installed,

@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/09_Uncertainty.py - Uncertainty page
+# Runs Hamim's Bayes module
+# ------------------------------------------------------------
+
 """Bayes' rule and certainty factors."""
 
 import sys

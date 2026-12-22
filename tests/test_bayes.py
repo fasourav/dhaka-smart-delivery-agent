@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: tests/test_bayes.py - Bayes test cases
+# ------------------------------------------------------------
+
 """M08. The worked Bayes example and certainty factors."""
 
 import pytest

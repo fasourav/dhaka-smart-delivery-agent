@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/search/_engine.py - Shared graph-search loop for BFS, DFS, UCS, Greedy and A*
+# ------------------------------------------------------------
+
 """One graph-search loop shared by BFS, DFS, UCS, Greedy and A*.
 
 The differences are only:

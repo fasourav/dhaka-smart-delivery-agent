@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: agent/controller.py - Agent controller that runs the whole pipeline
+# Calls Taha (map/TSP/A*), Joty (expert/Prolog/CSP/Why), Hamim (fuzzy/Bayes/ML/U)
+# ------------------------------------------------------------
+
 """M12. The agent controller. One call runs the whole pipeline.
 
 Order of steps:
@@ -71,6 +77,7 @@ class DeliveryAgent:
         if self.prolog.engine_name == "python":
             log.append(self.prolog.warning)
 
+        # Map distances from the depot (Taha, Part 1)
         depot_km = {area: round1(km) for area, km in shortest_distances(graph, depot).items()}
         reachable_orders: list[Order] = []
         skipped: list[Order] = []
@@ -88,6 +95,7 @@ class DeliveryAgent:
             )
         orders = reachable_orders
 
+        # Step 1: priority - expert system (Joty, Part 2)
         prioritised = prioritise(orders, depot_km, self.rules)
         by_id = {order.order_id: order for order in prioritised}
         expert_traces = {
@@ -97,6 +105,7 @@ class DeliveryAgent:
             "Priority: " + ", ".join(f"{order.order_id}={order.priority}" for order in prioritised)
         )
 
+        # Step 2: vehicle and cold box - Prolog rules (Joty, Part 2)
         self.prolog.load_order_facts(list(by_id.values()), depot_km)
         vehicles, cold, proofs = {}, {}, {}
         for order in orders:
@@ -119,6 +128,7 @@ class DeliveryAgent:
                 )
             )
 
+        # Step 3: rider and time slot - CSP (Joty, Part 2)
         schedule = solve_schedule(prepared, riders, slots)
         log.append(
             "CSP: "
@@ -136,6 +146,7 @@ class DeliveryAgent:
             else:
                 log.append("Every order fits the shift, the per-slot capacity, and the max items.")
             schedule = replace(schedule, assignment=assignment or None)
+        # Step 4: routes - TSP + A* (Taha, Part 1)
         tours = build_rider_tours(
             graph, depot, prepared, schedule.assignment, self.config.get("ga", {})
         )
@@ -148,6 +159,7 @@ class DeliveryAgent:
         names = ", ".join(f"{rider} {tour.cost_km:.1f} km" for rider, tour in tours.items())
         log.append(f"Rider tours ({len(tours)}): {names}. Total {kilometres:.1f} km.")
 
+        # Step 5: delay and P(late) - fuzzy + Bayes + neural net (Hamim, Part 3)
         fuzzy = self.fuzzy.explain(conditions.traffic, conditions.hour)
         delay = float(fuzzy["delay"])
         rush = is_rush_hour(conditions.hour)
@@ -156,6 +168,7 @@ class DeliveryAgent:
         bayes_detail["rush"] = rush
         log.append(f"Fuzzy delay {delay:.1f} min. Bayes P(late) = {bayes_detail['posterior']:.4f}.")
         models = _try_models(log)
+        # Step 7: Why cards - explanation panel (Joty, Part 2)
         enriched, explanations = self._decorate(
             prepared,
             tours,
@@ -182,6 +195,7 @@ class DeliveryAgent:
             rider_tours=tours,
             explanations=explanations,
         )
+        # Step 6: Utility U (Hamim, Part 3)
         plan.utility = utility(plan, weights_from_config(self.config))
         log.append(f"Utility U = {plan.utility:.3f}.")
         _save_run(plan)
@@ -197,6 +211,7 @@ class DeliveryAgent:
     ) -> AgentPlan:
         """Rain, traffic, or the hour changed. Routes and the schedule stay."""
         graph = graph or self.graph
+        # Rescore risk only: fuzzy + Bayes + ML (Hamim, Part 3), then Why cards (Joty)
         fuzzy = self.fuzzy.explain(conditions.traffic, conditions.hour)
         delay = float(fuzzy["delay"])
         rush = is_rush_hour(conditions.hour)
@@ -257,6 +272,7 @@ class DeliveryAgent:
         depot: str,
     ) -> AgentPlan:
         """The map changed (a road was blocked). Rebuild tours, keep the schedule."""
+        # Rebuild routes with TSP + A* (Taha, Part 1); keep Joty's CSP assignment
         tours = build_rider_tours(
             graph, depot, plan.orders, plan.schedule.assignment, self.config.get("ga", {})
         )
@@ -410,7 +426,7 @@ def _arrival_by_area(graph: Graph, depot: str, tours: dict[str, TourResult]) -> 
         for left, right in zip(sequence, sequence[1:]):
             if left not in graph.adj or right not in graph.adj:
                 continue
-            leg = astar(graph, left, right)
+            leg = astar(graph, left, right)  # shortest road leg (Taha, Part 1)
             if not leg.found:
                 continue
             cumulative += leg.cost_km

@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/plan/summary.py - Dashboard and what-if numbers
+# Summarises Fardin's AgentPlan for the dashboard
+# ------------------------------------------------------------
+
 """Small numbers for the dashboard and the what-if panel.
 
 These read a plan that already exists. They do not re-run the agent.

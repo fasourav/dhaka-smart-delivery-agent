@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/tsp/ga.py - Genetic algorithm for the TSP
+# ------------------------------------------------------------
+
 """M04. Genetic algorithm for the TSP (Holland 1975, order crossover from Davis 1985).
 
 A chromosome is one order of the stops. The depot stays fixed at both ends.

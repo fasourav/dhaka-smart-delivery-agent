@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/chat/parser.py - Offline manager chat parser
+# Reads the finished plan from Fardin's controller
+# ------------------------------------------------------------
+
 """Offline manager chat. No language model and no API key.
 
 The box matches a handful of sentence patterns and turns them into agent

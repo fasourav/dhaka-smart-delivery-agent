@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Joty (Part 2 - Scheduling, Logic, Priority Rules & Live Editing)
+# File: modules/live/state.py - Live order, rider, and blocked-road helpers
+# Uses Taha's map distances when roads are blocked
+# ------------------------------------------------------------
+
 """Helpers for the live Agent Run demo.
 
 The Streamlit page keeps orders, riders, and blocked roads in session state.

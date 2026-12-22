@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/01_Agent_PEAS.py - Agent PEAS page
+# ------------------------------------------------------------
+
 """What kind of agent this is, in the PEAS table from the textbook."""
 
 import sys

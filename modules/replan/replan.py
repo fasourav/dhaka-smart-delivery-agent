@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: modules/replan/replan.py - Dynamic re-planning after one event
+# Re-runs Fardin's controller; events touch Joty, Taha, and Hamim steps
+# ------------------------------------------------------------
+
 """Dynamic re-planning. An event changes one thing. Only the steps that depend on it run again.
 
 | Event | What is recomputed | What is kept |
@@ -70,6 +76,7 @@ def replan(
             hour=int(event.detail.get("hour", conditions.hour)),
             rain=bool(event.detail.get("rain", conditions.rain)),
         )
+        # Conditions only: rescore Hamim's risk numbers; keep Joty/Taha steps
         new_plan = agent.rescore(plan, updated, graph, riders, slots)
         steps = ["fuzzy", "bayes", "ml", "utility"]
         changes = [
@@ -86,6 +93,7 @@ def replan(
         start = event.detail["start"]
         end = event.detail["end"]
         blocked = without_edge(graph, start, end)
+        # Blocked road: rebuild Taha's tours, then rescore Hamim's risk numbers
         new_plan = agent.reroute(plan, blocked, orders, conditions, depot)
         steps = ["search", "tsp", "eta", "ml", "utility"]
         changes = [

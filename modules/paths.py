@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: modules/paths.py - Find project files from any working folder
+# ------------------------------------------------------------
+
 """Find project files no matter which folder the program was started from."""
 
 from pathlib import Path

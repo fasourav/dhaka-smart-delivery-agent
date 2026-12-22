@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: modules/replan/day.py - Simulated working day
+# Uses Fardin's replan helper and the agent controller
+# ------------------------------------------------------------
+
 """A simulated working day, so the sense-think-act loop is visible.
 
 The clock is not the real clock. It is a short list of moments. The morning

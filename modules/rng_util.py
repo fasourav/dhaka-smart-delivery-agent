@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: modules/rng_util.py - Shared mulberry32 RNG and 0.1 km rounding
+# ------------------------------------------------------------
+
 """Random numbers that match the HTML mockup.
 
 The mockup uses mulberry32, not Python's random module. Search, TSP,

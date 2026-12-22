@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/common.py - Shared helpers for the Streamlit pages
+# Loads Fardin's data_io and Taha's map graph
+# ------------------------------------------------------------
+
 """Shared helpers for the Streamlit pages. No algorithms live here."""
 
 import sys

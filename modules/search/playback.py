@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/search/playback.py - Search playback frames for step and play
+# ------------------------------------------------------------
+
 """Turn a finished search into a list of frames a page can step through.
 
 The frames are data only. The Streamlit page draws them. The same search

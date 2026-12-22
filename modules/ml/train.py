@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/ml/train.py - Train the three late/on-time classifiers
+# ------------------------------------------------------------
+
 """M10. Three late/on-time classifiers, trained the same way as the prototype.
 
 1. Decision tree (CART, Gini). At every node, try a threshold on each feature

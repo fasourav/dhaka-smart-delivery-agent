@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/game/rival_couriers.py - Minimax and alpha-beta pruning
+# ------------------------------------------------------------
+
 """M11. Rival couriers: minimax and alpha-beta pruning.
 
 You (MIN) and an AI courier (MAX) share a 7x7 grid. Orders are worth 1 to 5

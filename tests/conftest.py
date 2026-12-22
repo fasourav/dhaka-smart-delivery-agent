@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: tests/conftest.py - Shared pytest fixtures
+# Loads Fardin's data_io and Taha's map graph
+# ------------------------------------------------------------
+
 """Shared fixtures. The Agg backend lets plot tests run without a window."""
 
 import matplotlib

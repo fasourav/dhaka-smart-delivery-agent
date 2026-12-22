@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Joty (Part 2 - Scheduling, Logic, Priority Rules & Live Editing)
+# File: modules/logic/fallback_rules.py - Pure-Python backward chaining for the delivery rules
+# ------------------------------------------------------------
+
 """Pure-Python backward chaining for the delivery rules.
 
 This is the fallback for laptops without SWI-Prolog, and it is also what the

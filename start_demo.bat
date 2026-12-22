@@ -1,4 +1,8 @@
 @echo off
+REM ------------------------------------------------------------
+REM Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+REM File: start_demo.bat - Windows one-click demo launcher
+REM ------------------------------------------------------------
 setlocal EnableExtensions
 cd /d "%~dp0"
 

@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Joty (Part 2 - Scheduling, Logic, Priority Rules & Live Editing)
+# File: app/live_controls.py - Live editors for orders, riders, and blocked roads
+# Uses Joty's modules/live helpers and Fardin's shared Order/Rider types
+# ------------------------------------------------------------
+
 """Live editors for orders, riders, and blocked roads on Agent Run."""
 
 from __future__ import annotations

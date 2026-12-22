@@ -1,3 +1,7 @@
+% ------------------------------------------------------------
+% Owner: Joty (Part 2 - Scheduling, Logic, Priority Rules & Live Editing)
+% File: modules/logic/rules.pl - Delivery rules: bike or car, cold box, canCarry
+% ------------------------------------------------------------
 % Delivery rules for the Dhaka Smart Delivery Agent.
 % SWI-Prolog uses \+ for "not provable" (negation as failure).
 % Order facts are asserted by Python at run time, for example assertz(fragile(o4)).

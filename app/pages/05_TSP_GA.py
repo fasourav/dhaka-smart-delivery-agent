@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/05_TSP_GA.py - TSP and genetic algorithm page
+# Runs Taha's TSP solvers
+# ------------------------------------------------------------
+
 """Nearest neighbour, brute force and the genetic algorithm."""
 
 import sys

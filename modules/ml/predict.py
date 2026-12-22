@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/ml/predict.py - Load a saved model and return P(late)
+# ------------------------------------------------------------
+
 """Load a saved neural net (or another model) and return P(late) for one delivery.
 
 If the file is missing, this module trains the models from data/deliveries.csv

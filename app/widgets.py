@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/widgets.py - Streamlit pieces shared by Agent Run and the search pages
+# Shared UI for Agent Run and Taha's search pages
+# ------------------------------------------------------------
+
 """Streamlit pieces shared by Agent Run and the search pages.
 
 Algorithms stay in modules/. This file only draws.

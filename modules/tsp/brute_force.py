@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/tsp/brute_force.py - Brute-force TSP
+# ------------------------------------------------------------
+
 """M04. Brute-force TSP. Try every order of the stops and keep the cheapest.
 
 n stops means n! tours. 8! = 40,320, which is fine. 9! is about 362,000 and

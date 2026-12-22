@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/Home.py - Agent Run home page
+# Calls Fardin's controller; live editors are Joty; map/search/viz are Taha; plan summary is Hamim
+# ------------------------------------------------------------
+
 """Agent Run is the home page. The technique pages sit under 'How it works'."""
 
 import sys
@@ -11,6 +17,7 @@ import streamlit as st
 from agent.controller import DeliveryAgent
 from agent.models import Conditions
 from app.common import boot, config, graph, orders, orders_frame, riders, show_figure, slots
+# Live order/rider/road editors (Joty, Part 2)
 from app.live_controls import (
     bump_live_rev,
     ensure_live_state,

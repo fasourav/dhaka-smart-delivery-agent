@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/ml/simulate_history.py - Larger synthetic delivery history
+# ------------------------------------------------------------
+
 """A larger synthetic delivery history. These rows are not from a real company.
 
 Each row is one made-up delivery in Dhaka:

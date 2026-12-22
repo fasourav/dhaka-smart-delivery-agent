@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: modules/tsp/__init__.py - Multi-stop routing package
+# ------------------------------------------------------------
+
 """Multi-stop routing (M04)."""
 
 from modules.tsp.brute_force import brute_force

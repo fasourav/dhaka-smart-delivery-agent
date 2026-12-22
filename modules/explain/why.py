@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Joty (Part 2 - Scheduling, Logic, Priority Rules & Live Editing)
+# File: modules/explain/why.py - Build the Why? card for one order
+# Collects traces from Joty, Taha, and Hamim modules
+# ------------------------------------------------------------
+
 """Build the 'Why?' card for one order from pieces the other modules already computed.
 
 Nothing here re-decides the plan. It only writes down the reason for a decision

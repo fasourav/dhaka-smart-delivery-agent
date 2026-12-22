@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: tests/test_logic.py - Prolog and fallback logic test cases
+# ------------------------------------------------------------
+
 """M06. Sample knowledge base, with Prolog and with the Python fallback."""
 
 import shutil

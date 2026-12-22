@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: tests/test_expert.py - Expert system test cases
+# ------------------------------------------------------------
+
 """M07. Forward chaining. Salience unless the test says otherwise."""
 
 from modules.expert.priority_rules import forward_chain, load_rules

@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Taha (Part 1 - Map, Search, Routing & Launching)
+# File: scripts/launch_demo.py - Start Streamlit and the demo app window
+# Starts Fardin's Streamlit app (app/Home.py)
+# ------------------------------------------------------------
+
 """Start Streamlit, open a dedicated app window, and shut down when it closes.
 
 Used by start_demo.bat on Windows. Safe to run directly:

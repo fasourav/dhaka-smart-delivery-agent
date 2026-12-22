@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: app/pages/14_Manager_Chat.py - Manager Chat page
+# Runs Hamim's chat parser
+# ------------------------------------------------------------
+
 """The same chat box as Agent Run, on its own page so it is easy to demo."""
 
 import sys

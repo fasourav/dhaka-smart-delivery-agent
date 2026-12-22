@@ -1,3 +1,9 @@
+# ------------------------------------------------------------
+# Owner: Fardin (Integration, Main Screen, Re-planning & Testing)
+# File: experiments/run_all.py - Run experiments E1-E8 and write CSV tables
+# Calls modules owned by Taha, Joty, Hamim, and Fardin
+# ------------------------------------------------------------
+
 """Run experiments E1-E8 and write CSV tables under results/.
 
     python experiments/run_all.py

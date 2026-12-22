@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/learning/store.py - Remember each simulated day in SQLite
+# ------------------------------------------------------------
+
 """Remember each simulated day in a small SQLite file.
 
 The file is created the first time it is opened. The app gitignores

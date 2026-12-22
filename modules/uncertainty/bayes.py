@@ -1,3 +1,8 @@
+# ------------------------------------------------------------
+# Owner: Hamim (Part 3 - Uncertainty, Learning, Utility, Game Search & Chat)
+# File: modules/uncertainty/bayes.py - Bayes' rule for P(late) plus certainty factors
+# ------------------------------------------------------------
+
 """M08. Bayes' rule for P(late | rain, rush hour), plus certainty factors.
 
 We start from a prior P(late) and update it when we see evidence.
